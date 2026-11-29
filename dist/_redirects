@@ -5,3 +5,10 @@
 /ai-audit/thank-you/* /contact/ 301
 /ai-audit /contact/ 301
 /ai-audit/* /contact/ 301
+
+/playbook /playbooks/ 301
+/playbook/ /playbooks/ 301
+/members/ /contact/ 301
+/members /contact/ 301
+/blog/the-spiral-scan/ /blog/the-ai-death-spiral/ 301
+/blog/the-spiral-scan /blog/the-ai-death-spiral/ 301
