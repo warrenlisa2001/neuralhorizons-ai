@@ -11,6 +11,7 @@
 - [AI for Retail and FMCG](https://www.neuralhorizonsai.com/retail-fmcg-ai/): where retail and FMCG departments disagree (buying, warehouse, sales, finance) and how Zonar OS and HALU prove it.
 - [AI for Digital and IT](https://www.neuralhorizonsai.com/digital-it-ai/): where IT, procurement and finance disagree (licences, usage, contracts, vendor invoices) and governed agentic AI.
 - [AI Weak-Link Diagnostic](https://www.neuralhorizonsai.com/services/weak-link-diagnostic/): fixed-fee 2-week diagnosis of where a business loses money between departments.
+- [Revenue Leak Check for SMEs](https://www.neuralhorizonsai.com/services/revenue-leak-check-for-smes/): AED 5,500 fixed-fee review of one revenue chain for UAE SMEs. Orders, deliveries and invoices matched line by line, gaps valued, owners named, five working days.
 - [Revenue Leak Calculator](https://www.neuralhorizonsai.com/revenue-leak-calculator/): free estimate.
 
 ## Learn
