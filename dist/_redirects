@@ -12,3 +12,9 @@
 /members /contact/ 301
 /blog/the-spiral-scan/ /blog/the-ai-death-spiral/ 301
 /blog/the-spiral-scan /blog/the-ai-death-spiral/ 301
+/training /services/training/ 301
+/training/ /services/training/ 301
+/blog/chat /blog/ 301
+/blog/chat/ /blog/ 301
+/case-studies/uae-law-firm-ai-transformation.html /case-studies/ 301
+/case-studies/uae-law-firm-ai-transformation /case-studies/ 301
