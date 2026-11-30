@@ -16,6 +16,7 @@
 ## Learn
 - [Agentic AI explained](https://www.neuralhorizonsai.com/intelligence/agentic-ai/)
 - [AI glossary](https://www.neuralhorizonsai.com/ai-glossary/)
+- [What is revenue leakage? How UAE businesses find and stop it](https://www.neuralhorizonsai.com/blog/what-is-revenue-leakage-uae/): 30 Nov 2026. Definition, four gaps where it hides, how to find it with three exports, and what UAE e-invoicing changes.
 - [Is AI a bubble? The technology is not. The money might be.](https://www.neuralhorizonsai.com/blog/is-ai-a-bubble/): 30 Nov 2026. Why AI demand is real while the financing is stretched, five signals to watch, and what UAE companies should do.
 - [Blog](https://www.neuralhorizonsai.com/blog/)
 
