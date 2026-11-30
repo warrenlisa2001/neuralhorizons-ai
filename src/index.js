@@ -230,7 +230,18 @@ export default {
     if (url.pathname === '/api/zonar/profile') {
       return handleZonarProfile(request, env);
     }
-    return env.ASSETS.fetch(request);
+    const assetResponse = await env.ASSETS.fetch(request);
+    // Keep preview and staging copies (pages.dev, workers.dev) out of search results.
+    if (url.hostname !== 'www.neuralhorizonsai.com' && url.hostname !== 'neuralhorizonsai.com') {
+      const headers = new Headers(assetResponse.headers);
+      headers.set('X-Robots-Tag', 'noindex, nofollow');
+      return new Response(assetResponse.body, {
+        status: assetResponse.status,
+        statusText: assetResponse.statusText,
+        headers,
+      });
+    }
+    return assetResponse;
   },
   async queue(batch, env) {
     return handleZonarReconciliationQueueBatch(batch, env);
