@@ -19,7 +19,7 @@ Downloaded from Cloudflare Pages deployment on $(date -u +%Y-%m-%d).
    - If your original site was built from React/Vue/Astro/Next/etc., this mirror contains the *compiled HTML* only.
    - To restore full source, you need: (a) Git repo, (b) original VM filesystem (lost), or (c) reconstruct from the rendered HTML.
 2. **Image file extensions are misleading**: Cloudflare's image-optimization layer transcoded several `.png` files to JPEG on the wire — the bytes are JPEG but the filename keeps `.png`. Browsers handle this via Content-Type, but if you process them locally, check with `file <name>`.
-3. **Inline tracking code is preserved**: GTM (`GTM-583T68TS`), GA4 (`G-369867907`), HubSpot (`146667855`) tags are embedded in every page.
+3. **Inline tracking code is preserved**: GA4 (`G-GWH9XCDSF8`), HubSpot (`146667855`) tags are embedded in every page.
 4. **Forms / dynamic widgets**: The HubSpot chat widget is intentionally suppressed in favor of a custom "Nova" chat. Any form actions point to the production domain.
 
 ## How to redeploy this exact mirror
