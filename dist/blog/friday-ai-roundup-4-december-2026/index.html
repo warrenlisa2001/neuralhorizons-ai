@@ -471,6 +471,13 @@ ol.steps li.done::before{content:"\2713";background:#00FF88}
 @media(max-width:560px){.jrow{grid-template-columns:1fr 52px;gap:6px 10px}.jrow .jt{grid-column:1/-1;order:3}.jl{font-size:14px}}
 .xref{font-size:15px;color:#C6C6D0;border-left:2px solid #8A2BE2;padding:2px 0 2px 14px;margin:22px 0}
 .xref a{color:#00FF88}
+.pq{position:relative;margin:34px 0;padding:28px 28px 24px 34px;background:linear-gradient(135deg,rgba(138,43,226,.14),rgba(0,255,136,.06));border:1px solid var(--border);border-left:4px solid #00FF88;border-radius:14px;overflow:hidden}
+.pq:before{content:"\201C";position:absolute;right:18px;top:-18px;font:700 120px Georgia,serif;color:rgba(0,255,136,.12);line-height:1;pointer-events:none}
+.pq-tag{display:block;color:#00FF88;font:700 12px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+.pq blockquote{margin:0;color:#fff;font-size:clamp(19px,2.4vw,24px);line-height:1.4;font-weight:700;letter-spacing:-.2px}
+.pq figcaption{margin-top:16px;color:#C6C6D0;font-size:14px}
+.pq figcaption b{display:block;color:#fff;font-size:15px}
+@media(prefers-reduced-motion:no-preference){.pq{animation:pqin .8s ease both}@keyframes pqin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
 .rel{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0}
 @media(max-width:860px){.rel{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.rel{grid-template-columns:1fr}}
@@ -717,6 +724,12 @@ ol.steps li.done::before{content:"\2713";background:#00FF88}
     On Eid Al Etihad the UAE published its 2026 record. Agentic AI came first.
   </p>
   <p class="xref">Go deeper: <a href="/blog/uae-agentic-ai-clock-2028/">the UAE&rsquo;s two-year clock and what waiting costs</a>, <a href="/blog/uae-agentic-ai-clock-update-november-2026/">what changed since September</a> and <a href="/blog/uae-70-percent-ai-adoption-execution-gap-2026/">why 70.1% adoption is still not enough</a>.</p>
+  <figure class="pq">
+    <span class="pq-tag">My view</span>
+    <blockquote>The UAE has set the pace. A target is easy to announce. What I look for is whether every agent goes live with an owner, an identity and a limit. That is what you can audit.</blockquote>
+    <figcaption><b>Lisa Warren</b> Founder and CEO, Neural Horizons AI</figcaption>
+  </figure>
+
   <p>
     The government&rsquo;s National Day roundup lists the build so far. An agentic AI system aimed at transforming 50% of
     government sectors, services and operations within two years. About 140 AI assistants live on the GovAI platform.
@@ -800,6 +813,12 @@ ol.steps li.done::before{content:"\2713";background:#00FF88}
     On 30 November CISA said it is responding to numerous incidents involving agentic offensive frameworks.
   </p>
   <p class="xref">Go deeper: <a href="/blog/ai-is-now-both-the-weapon-and-the-defence/">AI is now both the weapon and the defence</a>, <a href="/blog/agent-horizon-the-3-hour-breach/">play the 3-hour breach</a> and <a href="/blog/no-hack-required-outages-ai-agents-weak-link/">why weak authorisation is the real risk</a>.</p>
+  <figure class="pq">
+    <span class="pq-tag">My view</span>
+    <blockquote>Attackers do not wait for a steering committee. If your patch cycle runs in weeks and theirs runs in hours, you are defending against yesterday.</blockquote>
+    <figcaption><b>Lisa Warren</b> Founder and CEO, Neural Horizons AI</figcaption>
+  </figure>
+
   <p>
     The incidents span federal civilian agencies, state and local governments and critical infrastructure. CISA did not
     say which organisations were hit or how many. It also did not say how much of each attack ran without a human.
@@ -866,6 +885,12 @@ ol.steps li.done::before{content:"\2713";background:#00FF88}
     Cyber Week was the first real test of agentic commerce. The agents showed up. The revenue mostly did not.
   </p>
   <p class="xref">Go deeper: <a href="/blog/friday-ai-roundup-27-november-2026/">last Friday&rsquo;s read on agents shopping</a>. If your orders, deliveries and invoices disagree, an agent finds out before you do. That is what the <a href="/services/revenue-leak-check-for-smes/">Revenue Leak Check</a> looks at.</p>
+  <figure class="pq">
+    <span class="pq-tag">My view</span>
+    <blockquote>Agents browse long before they buy. The businesses that win will be the ones whose product, price and stock agree everywhere an agent looks.</blockquote>
+    <figcaption><b>Lisa Warren</b> Founder and CEO, Neural Horizons AI</figcaption>
+  </figure>
+
 
   <div class="card2" id="cw">
     <h4>Reach is not revenue</h4>
@@ -927,6 +952,12 @@ ol.steps li.done::before{content:"\2713";background:#00FF88}
     Three launches this week point the same way. Agents need an identity, rules and a register.
   </p>
   <p class="xref">Go deeper: <a href="/blog/ai-agent-accountability-who-owns-the-decision/">who owns the decision when an agent acts</a>, <a href="/blog/ai-governance-gcc-verified-first-human-decides/">what to ask after human in the loop</a> and <a href="/blog/we-evaluated-8-ai-agents-only-2-passed/">the four-gate test 8 agents went through</a>. Building agents with the controls in from day one is our <a href="/services/agentic-ai/">Agentic AI</a> work, and <a href="/zonar-os/">Zonar OS</a> is the verification layer.</p>
+  <figure class="pq">
+    <span class="pq-tag">My view</span>
+    <blockquote>Every agent needs its own identity, its own limits and a named owner. Without those, nobody can say who did what.</blockquote>
+    <figcaption><b>Lisa Warren</b> Founder and CEO, Neural Horizons AI</figcaption>
+  </figure>
+
 
   <div class="diag">
     <svg viewBox="0 0 700 380" role="group" aria-label="Control layer diagram: tap a node">
@@ -991,6 +1022,12 @@ ol.steps li.done::before{content:"\2713";background:#00FF88}
     <span>The week in four lines.</span>
   </h2>
 
+  <figure class="pq">
+    <span class="pq-tag">My view</span>
+    <blockquote>The headlines are about capability. I read each week for what an organisation will have to govern next.</blockquote>
+    <figcaption><b>Lisa Warren</b> Founder and CEO, Neural Horizons AI</figcaption>
+  </figure>
+
   <p>&rarr; OpenAI moved its always-on agent, Dots, to the $20 ChatGPT Plus tier worldwide on 2 December, according to a daily AI digest.</p>
   <p>&rarr; Google shipped Gemini 4 Live, a voice model with 0.39-second time to first audio that can watch a camera or screen feed and interrupt when something changes.</p>
   <p>&rarr; Berkeley researchers gave AI agents five hours to improve the work of published computer scientists. The best agent succeeded on more than half the challenges.</p>
@@ -1013,6 +1050,12 @@ ol.steps li.done::before{content:"\2713";background:#00FF88}
   <p class="lead">
     Identity, rules, patching and data. The technology is moving faster than the operating model around it.
   </p>
+
+  <figure class="pq">
+    <span class="pq-tag">My view</span>
+    <blockquote>None of these six moves needs a new tool. They need one person to own each of them by Monday.</blockquote>
+    <figcaption><b>Lisa Warren</b> Founder and CEO, Neural Horizons AI</figcaption>
+  </figure>
 
   <div class="meter" id="gm">
     <div class="meter-top"><b>Your agent readiness check</b><span id="gmc">0 of 6</span></div>
