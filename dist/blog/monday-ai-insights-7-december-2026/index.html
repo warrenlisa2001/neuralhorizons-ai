@@ -567,7 +567,52 @@ ol.steps li.done::before{content:"\2713";background:#00FF88}
 #socChart{width:100%;height:70px;display:block;margin-top:6px}
 .soc-ctl{margin-top:10px;font-size:12px;color:#8b97ad}.soc-ctl button{cursor:pointer;background:none;border:1px solid rgba(255,255,255,.2);color:#dfe6f3;border-radius:8px;padding:4px 10px;margin-left:8px}
 @media(max-width:760px){.soc-grid{grid-template-columns:1fr}.radar{margin:0 auto}}
-@media(prefers-reduced-motion:reduce){.sweep,.soc-dot,.blip,.feed li{animation:none}}.hero h1 span{display:block}.read-link{margin-right:26px}.ev-note{margin-bottom:18px}</style>
+@media(prefers-reduced-motion:reduce){.sweep,.soc-dot,.blip,.feed li{animation:none}}.hero h1 span{display:block}.read-link{margin-right:26px}.ev-note{margin-bottom:18px}
+/* interactive components */
+.ix{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:26px;margin:34px 0}
+.ix-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.ix-head b{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.ix-head small{color:var(--muted);font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.chips button{font:inherit;font-weight:600;font-size:14px;color:#fff;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:99px;padding:9px 16px;cursor:pointer;transition:.2s}
+.chips button:hover{border-color:var(--green)}
+.chips button.on{background:linear-gradient(90deg,#8A2BE2,#00C26E);border-color:transparent;color:#fff}
+.ix-out{min-height:118px;border-left:3px solid var(--green);padding:4px 0 4px 18px}
+.ix-out p{margin:0 0 10px;line-height:1.6}
+.ix-out .lbl{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.ix-out .ask{color:var(--green);font-weight:600}
+.ix-out.swap{animation:ixin .45s ease}
+@keyframes ixin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bars .row{margin:0 0 18px}
+.bars .rl{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:7px}
+.bars .rl b{font-size:20px;color:#fff}
+.bars .track{height:14px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.bars .track i{display:block;height:100%;width:0;border-radius:99px;transition:width 1.5s cubic-bezier(.2,.8,.2,1)}
+.bars .g i{background:linear-gradient(90deg,#8A2BE2,#00FF88)}
+.bars .a i{background:linear-gradient(90deg,#ff7a45,#ffb454)}
+.bars .gap{margin:6px 0 0;color:var(--muted);font-size:14px}
+.ix button.replay{font:inherit;font-size:12px;color:var(--green);background:none;border:1px solid var(--border);border-radius:99px;padding:6px 14px;cursor:pointer}
+.stack svg{width:100%;height:auto;display:block}
+.stack .lay{cursor:pointer;outline:none}
+.stack .lay rect{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.18);stroke-width:1.5;transition:.25s}
+.stack .lay text{fill:#fff;font-size:17px;font-weight:700;font-family:inherit}
+.stack .lay .sub{fill:#A8A8B5;font-size:12px;font-weight:500}
+.stack .lay:hover rect,.stack .lay:focus rect{stroke:#00FF88}
+.stack .lay.on rect{fill:rgba(0,255,136,.10);stroke:#00FF88;stroke-width:2.4}
+.stack .pkt{fill:#00FF88}
+.stack .pkt.p{fill:#8A2BE2}
+.stack .rail{stroke:rgba(255,255,255,.14);stroke-width:2;stroke-dasharray:4 7;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-22}}
+.res{display:none;margin-top:22px;padding:22px;border-radius:16px;border:1px solid rgba(0,255,136,.4);background:linear-gradient(135deg,rgba(138,43,226,.18),rgba(0,255,136,.08))}
+.res.show{display:block;animation:ixin .5s ease}
+.res h4{margin:0 0 8px;font-size:20px}
+.res p{margin:0 0 14px;line-height:1.6}
+.res .tags{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.res .tags span{font-size:12px;border:1px solid var(--border);border-radius:99px;padding:5px 12px;color:var(--muted)}
+.res a.button{display:inline-block}
+@media(max-width:600px){.ix{padding:18px}.stack .lay text{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.stack .rail{animation:none}.ix-out.swap,.res.show{animation:none}.bars .track i{transition:none}}
+</style>
 <!-- Hotjar -->
 <script>(function(h,o,t,j,a,r){h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};h._hjSettings={hjid:5127174,hjsv:6};a=o.getElementsByTagName('head')[0];r=o.createElement('script');r.async=1;r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;a.appendChild(r);})(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');</script>
 </head>
@@ -648,6 +693,19 @@ ol.steps li.done::before{content:"\2713";background:#00FF88}
       what you are building and what you are being sold.
     </p>
   </div>
+
+  <div class="ix" id="decoder">
+    <div class="ix-head"><b>Decode the pitch</b><small>Tap a phrase you will hear this week</small></div>
+    <div class="chips" role="tablist" aria-label="Vendor phrases">
+      <button class="on" data-i="0">&ldquo;Sovereign AI&rdquo;</button>
+      <button data-i="1">&ldquo;Agentic enterprise&rdquo;</button>
+      <button data-i="2">&ldquo;Fully managed&rdquo;</button>
+      <button data-i="3">&ldquo;Plug and play&rdquo;</button>
+      <button data-i="4">&ldquo;Trusted partner&rdquo;</button>
+    </div>
+    <div class="ix-out" id="decOut" aria-live="polite"></div>
+  </div>
+
   <div class="highlight">
     <p>
       <strong>Why it matters:</strong> capacity is no longer the scarce thing. Hyperscalers and sovereign investors are
@@ -697,6 +755,16 @@ ol.steps li.done::before{content:"\2713";background:#00FF88}
     </div>
   </div>
 
+
+  <div class="ix bars" id="gapBars">
+    <div class="ix-head"><b>Confidence vs control</b><button class="replay" type="button" id="barReplay">Replay</button></div>
+    <div class="row g"><div class="rl"><span>EMEA IT leaders who feel confident in their data (Cloudera)</span><b data-to="91">0%</b></div><div class="track"><i data-w="91"></i></div></div>
+    <div class="row a"><div class="rl"><span>Say their data is fully governed (Cloudera)</span><b data-to="26">0%</b></div><div class="track"><i data-w="26"></i></div></div>
+    <div class="row a"><div class="rl"><span>UAE executives struggling with residency rules (IBM)</span><b data-to="74">0%</b></div><div class="track"><i data-w="74"></i></div></div>
+    <div class="row a"><div class="rl"><span>Say switching AI vendors or models is difficult (IBM)</span><b data-to="88">0%</b></div><div class="track"><i data-w="88"></i></div></div>
+    <p class="gap">The gap between the first two bars is 65 points. That is the distance between feeling in control and being in control.</p>
+  </div>
+
   <div class="highlight">
     <p>
       <strong>Our view:</strong> expect most GITEX announcements to be about capacity and partnerships. Expect very few
@@ -732,6 +800,24 @@ ol.steps li.done::before{content:"\2713";background:#00FF88}
     agents are governed. We covered the timeline in our
     <a href="/blog/uae-agentic-ai-clock-update-november-2026/">UAE agentic AI update</a>.
   </p>
+
+
+  <div class="ix stack" id="stack">
+    <div class="ix-head"><b>Who holds the keys?</b><small>Tap a layer. Data is moving through all four.</small></div>
+    <svg viewBox="0 0 700 330" role="img" aria-label="Four layers of an AI system: agents, models, data and infrastructure">
+      <line class="rail" x1="60" y1="20" x2="60" y2="310"/>
+      <line class="rail" x1="640" y1="20" x2="640" y2="310"/>
+      <g class="lay on" data-k="0" tabindex="0" role="button"><rect x="100" y="12" width="500" height="64" rx="14"/><text x="124" y="40">Agents</text><text class="sub" x="124" y="60">What acts on your behalf</text></g>
+      <g class="lay" data-k="1" tabindex="0" role="button"><rect x="100" y="92" width="500" height="64" rx="14"/><text x="124" y="120">Models</text><text class="sub" x="124" y="140">What reasons and decides</text></g>
+      <g class="lay" data-k="2" tabindex="0" role="button"><rect x="100" y="172" width="500" height="64" rx="14"/><text x="124" y="200">Data</text><text class="sub" x="124" y="220">What it knows about your business</text></g>
+      <g class="lay" data-k="3" tabindex="0" role="button"><rect x="100" y="252" width="500" height="64" rx="14"/><text x="124" y="280">Infrastructure</text><text class="sub" x="124" y="300">Where it runs</text></g>
+      <circle class="pkt" r="5" cx="60" cy="310"><animate attributeName="cy" values="310;20" dur="3.2s" repeatCount="indefinite"/></circle>
+      <circle class="pkt p" r="5" cx="60" cy="310"><animate attributeName="cy" values="310;20" dur="3.2s" begin="1.6s" repeatCount="indefinite"/></circle>
+      <circle class="pkt" r="5" cx="640" cy="20"><animate attributeName="cy" values="20;310" dur="3.6s" repeatCount="indefinite"/></circle>
+      <circle class="pkt p" r="5" cx="640" cy="20"><animate attributeName="cy" values="20;310" dur="3.6s" begin="1.8s" repeatCount="indefinite"/></circle>
+    </svg>
+    <div class="ix-out" id="stackOut" aria-live="polite"></div>
+  </div>
 
   <div class="highlight">
     <p>
@@ -811,6 +897,13 @@ ol.steps li.done::before{content:"\2713";background:#00FF88}
     <li><strong>What happens to our data when the contract ends?</strong><span>Deletion, retention and use for training should all be in the contract, not the brochure.</span></li>
   </ol>
 
+  <div class="res" id="res" aria-live="polite">
+    <h4 id="resH"></h4>
+    <p id="resP"></p>
+    <div class="tags"><span>Fixed fee</span><span>2 weeks</span><span>Board readout</span><span>UAE &amp; GCC</span></div>
+    <a class="button" href="/services/weak-link-diagnostic/?utm_source=blog&amp;utm_medium=checklist&amp;utm_campaign=wld-dec26">See the AI Weak-Link Diagnostic</a>
+  </div>
+
   <div class="highlight">
     <p>
       <strong>A word on governance:</strong> the stand with the biggest screen is rarely the one with the best answer.
@@ -861,7 +954,7 @@ ol.steps li.done::before{content:"\2713";background:#00FF88}
   </p>
 
   <a class="button"
-    href="https://neuralhorizonsai.com/services/weak-link-diagnostic/?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=wld-dec26">
+    href="/services/weak-link-diagnostic/?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=wld-dec26">
     Book the Weak-Link Diagnostic
   </a>
 
@@ -989,6 +1082,65 @@ for(var j=i+1;j<P.length;j++){var b=P[j],ex=a.x-b.x,ey=a.y-b.y,dd=ex*ex+ey*ey;if
 x.fillStyle=a.t===1?'rgba(255,180,84,.95)':(a.t===2?'rgba(0,255,136,1)':'rgba(160,120,255,.8)');x.beginPath();x.arc(a.x,a.y,a.t?3.4:2.2,0,6.283);x.fill();}
 if(!RM)requestAnimationFrame(draw);}
 init();draw();window.addEventListener('resize',function(){init();if(RM)draw();});}
+})();
+</script>
+<script>
+(function(){
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function swap(el,html){el.innerHTML=html;el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap')}
+/* decoder */
+var D=[
+ ["Sovereign AI","Your data stays in-country. It does not always mean you control the model, the keys or the support staff.","Who holds the encryption keys, and which law can compel access?"],
+ ["Agentic enterprise","Software that acts, not just answers. The risk moves from wrong answers to wrong actions.","What can each agent touch, who owns it and who can switch it off?"],
+ ["Fully managed","They run it for you. You may also lose sight of how it runs and what it logs.","Can we see the logs, and what do we get if we leave?"],
+ ["Plug and play","Fast to start. Integration, data quality and your own processes are still your job.","What did the last customer like us spend in month three?"],
+ ["Trusted partner","A relationship claim, not a control. Trust is what you write into the contract.","Where is that promise in the terms, and what is the remedy?"]];
+var out=$('#decOut');
+function dec(i){var d=D[i];swap(out,'<p><span class="lbl">What it may mean</span>'+d[1]+'</p><p><span class="lbl">Ask</span><span class="ask">'+d[2]+'</span></p>')}
+$$('#decoder .chips button').forEach(function(b){b.addEventListener('click',function(){$$('#decoder .chips button').forEach(function(k){k.classList.remove('on')});b.classList.add('on');dec(+b.getAttribute('data-i'))})});
+dec(0);
+/* bars */
+function runBars(){
+  $$('#gapBars .track i').forEach(function(i){i.style.width='0'});
+  $$('#gapBars b[data-to]').forEach(function(b){b.textContent='0%'});
+  setTimeout(function(){
+    $$('#gapBars .track i').forEach(function(i){i.style.width=i.getAttribute('data-w')+'%'});
+    $$('#gapBars b[data-to]').forEach(function(b){
+      var to=+b.getAttribute('data-to');
+      if(RM){b.textContent=to+'%';return}
+      var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1500),e=1-Math.pow(1-k,3);b.textContent=Math.round(to*e)+'%';if(k<1)requestAnimationFrame(f)})(t0);
+    });
+  },60);
+}
+var gb=$('#gapBars'),ran=false;
+if('IntersectionObserver' in window){new IntersectionObserver(function(es,io){es.forEach(function(e){if(e.isIntersecting&&!ran){ran=true;runBars();io.disconnect()}})},{threshold:.3}).observe(gb)}else{runBars()}
+$('#barReplay').addEventListener('click',runBars);
+/* stack */
+var L=[
+ ["Agents","Usually: you or your vendor, and it is often unclear which.","Hold: a named owner, written permissions and an off switch someone else has tested."],
+ ["Models","Usually: a model lab or hyperscaler.","Hold: the ability to switch. Keep prompts, workflows and evaluations portable, and test a fallback."],
+ ["Data","Usually: yours, until it moves into someone else's system.","Hold: where it sits, which law governs it, who can see it, and the right to delete it."],
+ ["Infrastructure","Usually: a cloud or data centre operator.","Hold: a continuity plan for outages and capacity limits, with a named fallback process."]];
+var so=$('#stackOut'),lays=$$('#stack .lay'),auto=null,cur=0;
+function showL(i){cur=i;lays.forEach(function(l,k){l.classList.toggle('on',k===i)});var d=L[i];swap(so,'<p><span class="lbl">'+d[0]+'</span>'+d[1]+'</p><p><span class="ask">'+d[2]+'</span></p>')}
+function stop(){if(auto){clearInterval(auto);auto=null}}
+lays.forEach(function(l,k){function go(){stop();showL(k)}l.addEventListener('click',go);l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+showL(0);
+if(RM){$$('#stack animate').forEach(function(a){a.parentNode.removeChild(a)})}else{auto=setInterval(function(){showL((cur+1)%4)},5000)}
+/* diagnostic result */
+var gmc=$('#gmc'),res=$('#res'),rh=$('#resH'),rp=$('#resP');
+function upd(){
+  var n=parseInt(gmc.textContent,10)||0;
+  if(n===0){res.classList.remove('show');return}
+  var h,p;
+  if(n<=2){h='You have a lot of unanswered questions.';p='That is normal at this stage and it is fixable. A two-week diagnostic finds where control is weakest and what to fix first.'}
+  else if(n<=4){h='You are halfway to control.';p='The gaps left are usually the expensive ones. The diagnostic tests them against your own data and ends in a board readout and a 100-day plan.'}
+  else if(n===5){h='One question from in control.';p='Close the last gap before you sign anything. The diagnostic can confirm it with evidence.'}
+  else{h='You are ready to buy well.';p='Make sure every answer is in the contract. The diagnostic can test your answers against how the business actually runs.'}
+  rh.textContent=h;rp.textContent=p;res.classList.add('show');
+}
+new MutationObserver(upd).observe(gmc,{childList:true,characterData:true,subtree:true});
 })();
 </script>
 </body>
