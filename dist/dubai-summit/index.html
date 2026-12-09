@@ -4,14 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Decision Room: Agentic AI in Action, Dubai, 17 March 2027</title>
+<meta name="description" content="The Decision Room is an invitation-only half-day on agentic AI for 50 senior decision-makers in Dubai on 17 March 2027. Every attendee leaves with a personal 90-day agentic AI plan.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="canonical" href="https://neuralhorizonsai.com/dubai-summit/">
-<meta name="claude:search" content="Landing page for a paid half-day business summit on agentic AI in Dubai on 17 March 2027. It shows the programme, speakers, three ticket tiers and a request-an-invitation button. Dark navy design with green and purple accents. Also known as an event landing page or conference registration page.">
+<link rel="canonical" href="https://www.neuralhorizonsai.com/dubai-summit/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.neuralhorizonsai.com/dubai-summit/">
+<meta property="og:title" content="The Decision Room: Agentic AI in Action, Dubai, 17 March 2027">
+<meta property="og:description" content="An invitation-only half-day for 50 senior decision-makers. Leave with a personal 90-day agentic AI plan built around where your business is losing revenue.">
+<meta property="og:image" content="https://www.neuralhorizonsai.com/images/og-home.jpg">
+<meta property="og:site_name" content="Neural Horizons AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Landing page for The Decision Room, an invitation-only half-day on agentic AI for 50 senior decision-makers in Dubai on 17 March 2027. It shows the personal 90-day plan every attendee receives, who attends, the programme, speakers, three ticket tiers, questions and a request-your-seat button. Dark navy design with green and purple accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0A0A0F;--panel:#12172B;--line:#2A3150;--text:#FFFFFF;--muted:#B8BCCB;--green:#00FF88;--purple:#8A2BE2}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,Inter,system-ui,sans-serif;line-height:1.5}
 a{color:var(--green)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
@@ -20,153 +29,163 @@ h1,h2{margin:0;font-weight:800}
 .btn{display:inline-block;padding:18px 36px;background:var(--green);color:#0A0A0F;font-size:20px;font-weight:800;text-decoration:none}
 .btn:hover,.btn:focus-visible{background:#FFFFFF;color:#0A0A0F}
 .btn.ghost{background:transparent;color:#fff;border:2px solid var(--purple)}
-.btn.ghost:hover{background:var(--purple)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.btn.ghost:hover,.btn.ghost:focus-visible{background:var(--purple);color:#fff}
+.hero{padding-top:64px}
+.hero-text{max-width:860px;display:flex;flex-direction:column;gap:24px;padding-bottom:72px}
+.hero h1{font-size:clamp(44px,7vw,76px);line-height:1.02;letter-spacing:-2px}
+.hero .sub{font-size:clamp(22px,3vw,30px);font-weight:600;color:var(--muted)}
+.hero p{margin:0;max-width:700px}
+.hero .lead{font-size:clamp(20px,2.4vw,24px)}
+.hero .more{font-size:clamp(17px,2vw,20px);color:var(--muted)}
+.bar{height:4px;width:160px;background:linear-gradient(90deg,var(--green),var(--purple))}
+.band{background:var(--panel)}
+.sec{padding:80px 0;display:flex;flex-direction:column;gap:28px}
+.sec h2{font-size:clamp(30px,4.5vw,46px);line-height:1.1;letter-spacing:-1px}
+.lede{margin:0;max-width:760px;font-size:clamp(18px,2.2vw,22px);line-height:1.5;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.cards.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.card{padding:28px;background:var(--panel);border-top:4px solid var(--purple);display:flex;flex-direction:column;gap:8px}
+.band .card{background:var(--bg)}
+.card .n{font-size:22px;font-weight:800}
+.card .r{font-size:18px;line-height:1.4;color:var(--muted)}
+.card.plain{border-top:0}
+.callout{padding:32px;background:var(--bg);border-left:4px solid var(--green);display:flex;flex-direction:column;gap:12px}
+.callout .n{font-size:20px;font-weight:800}
+.callout .r{font-size:18px;line-height:1.6;color:var(--muted)}
+.note{font-size:16px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:6px 32px;padding:18px 0;border-top:1px solid var(--line);font-size:20px}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .t{width:90px;font-weight:800;color:var(--green)}
+.row .d{flex:1 1 320px}
+.tier{padding:32px;background:var(--bg);border-top:4px solid var(--green);display:flex;flex-direction:column;gap:14px}
+.tier.exec{border-top-color:var(--purple)}
+.tier .p{font-size:44px;font-weight:800;color:var(--green)}
+.tier .i{font-size:18px;line-height:1.5;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Neural Horizons AI","item":"https://www.neuralhorizonsai.com/"},{"@type":"ListItem","position":2,"name":"The Decision Room","item":"https://www.neuralhorizonsai.com/dubai-summit/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the intake, and who sees it?","acceptedAnswer":{"@type":"Answer","text":"A short set of questions and key figures about your company and systems. Only the Neural Horizons AI team preparing your plan sees it, and it is never shared with partners or other delegates."}},{"@type":"Question","name":"How are seats confirmed?","acceptedAnswer":{"@type":"Answer","text":"Send your name, company and role. We review each request personally and confirm by email. You pay only after you are confirmed."}},{"@type":"Question","name":"What do I take away?","acceptedAnswer":{"@type":"Answer","text":"Your personal 90-day agentic AI plan, tested by your table, plus the new contacts who can help you deliver it."}},{"@type":"Question","name":"Is this a sales event?","acceptedAnswer":{"@type":"Answer","text":"No. Partners support the day, each in one clear role. The content is led by practitioners, and you choose who you meet."}}]}</script>
 </head>
 <body>
 <header class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:8px">
 <div style="font-size:18px;font-weight:800;letter-spacing:3px;color:var(--green)">NEURAL HORIZONS AI</div>
-<a class="btn" href="#tickets" style="padding:12px 24px;font-size:16px">Request an invitation</a>
+<a class="btn" href="#tickets" style="padding:12px 24px;font-size:16px">Request your seat</a>
 </header>
 
-<style>
-.hero{display:flex;flex-wrap:wrap;align-items:flex-end;gap:32px;padding-top:64px}
-.hero-text{flex:1 1 100%;max-width:860px;display:flex;flex-direction:column;gap:24px;padding-bottom:72px}
-.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.05;letter-spacing:-2px}
-.hero p{margin:0;max-width:640px;font-size:clamp(18px,2.2vw,24px);color:var(--muted)}
-.bar{height:4px;width:160px;background:linear-gradient(90deg,var(--green),var(--purple))}
-</style>
+<main>
 <section class="wrap hero">
 <div class="hero-text">
-<div class="eyebrow">⬡ THE DECISION ROOM · AGENTIC AI IN ACTION · DUBAI · 17 MARCH 2027</div>
-<h1>Your company is running AI agents. Can you stop one?</h1>
-<p>62% of UAE CIOs run more than 50 AI agents in production. Only 5% could contain a rogue one within two hours. Spend one day closing that gap, and leave with a scoped pilot, a 90-day roadmap and an agent control checklist for your own business. Built from what we see go wrong in real deployments.</p>
+<div class="eyebrow">⬡ DUBAI · WEDNESDAY 17 MARCH 2027 · INVITATION ONLY · 50 SEATS</div>
+<h1>The Decision Room</h1>
+<div class="sub">Agentic AI in Action</div>
+<p class="lead">Fifty senior leaders. One working day. You arrive with questions about AI agents and leave with a 90-day plan written for your own business.</p>
+<p class="more">Before the day, we run your business information through our revenue leakage diagnostic and build your plan from what it finds. On the day, you test it with peers who run real operations. No sales pitches, no slideware.</p>
 <div style="display:flex;flex-wrap:wrap;gap:16px;padding-top:8px">
-<a class="btn" href="#tickets">Request an invitation</a>
-<a class="btn ghost" href="#programme">See the programme</a>
+<a class="btn" href="#tickets">Request your seat</a>
+<a class="btn ghost" href="#plan">See your plan</a>
 </div>
 <div style="font-size:18px;font-weight:600">Hosted by Lisa Warren, Founder &amp; CEO, Neural Horizons AI</div>
 <div class="bar"></div>
 </div>
 </section>
 
-<style>
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.stat{padding:28px;background:var(--panel);border-top:4px solid var(--purple);display:flex;flex-direction:column;gap:8px}
-.stat .big{font-size:56px;font-weight:800;line-height:1;color:var(--green)}
-.stat .cap{font-size:18px;line-height:1.4;color:var(--text)}
-.src{font-size:14px;color:var(--muted)}
-</style>
-<section class="wrap sec" style="padding-bottom:24px">
-<div class="eyebrow">⬡ THE GAP</div>
-<h2>Adoption is not control.</h2>
-<div class="stats">
-<div class="stat"><div class="big">62%</div><div class="cap">of UAE CIOs say their organisation runs more than 50 AI agents in production.</div></div>
-<div class="stat"><div class="big">5%</div><div class="cap">say they could reliably find and contain a problem agent across their systems within one to two hours.</div></div>
-<div class="stat"><div class="big">10%</div><div class="cap">of UAE and Saudi enterprises are scaling governed agentic AI with human oversight.</div></div>
-</div>
-<div class="src">Sources: Dataiku and Harris Poll research (reported by The National, 5 October 2026); IDC and Infobip study (reported by Middle East AI News).</div>
-</section>
-
-<section class="wrap sec" style="padding-bottom:24px">
-<div class="eyebrow">⬡ WHO THIS IS FOR</div>
-<h2>Built for the people who sign off on AI.</h2>
+<section id="plan" class="band">
+<div class="wrap sec">
+<div class="eyebrow">⬡ 01 — YOUR PLAN</div>
+<h2>You don't leave with notes. You leave with a plan.</h2>
+<p class="lede">Before the day, your business information is run through the Neural Horizons AI revenue leakage diagnostic to find where you are losing money today. Your personal 90-day agentic AI plan is built from what it finds, then tested at the workshop. Not a template. Yours.</p>
 <div class="cards">
-<div class="card"><div class="n">Retail, FMCG and distribution</div><div class="r">CFOs, COOs and heads of data who need numbers they can trust, on time, and a first agent that pays for itself.</div></div>
-<div class="card"><div class="n">Free zones and government entities</div><div class="r">Leaders protecting member companies and building the services that keep them in the zone.</div></div>
-<div class="card"><div class="n">Banking, healthcare and logistics</div><div class="r">CIOs, CISOs and risk leads putting agents to work under regulation.</div></div>
-<div class="card"><div class="n">Owners of growing companies</div><div class="r">Founders and owner-managers who want to find the revenue their teams lose between departments.</div></div>
+<div class="card"><div class="n">1. Share</div><div class="r">Once your seat is confirmed, share a short set of confidential information: your operations, systems and key figures.</div></div>
+<div class="card"><div class="n">2. Prepare</div><div class="r">We run your information through our revenue leakage diagnostic and build your plan around what it finds, so the workshop starts from your reality, not a blank page.</div></div>
+<div class="card"><div class="n">3. Test</div><div class="r">At the workshop your table challenges the plan and sharpens your first pilot.</div></div>
+<div class="card"><div class="n">4. Act</div><div class="r">You take it back to your team, ready to start on day one of your 90 days.</div></div>
+</div>
+<div class="callout">
+<div class="n">What is in your plan</div>
+<div class="r">Where your revenue is leaking today. Your three highest-value agent use cases, aimed at those leaks. Build, buy or partner for each. The governance and risk guardrails you need. Your first 90 days, week by week. A cost and return estimate for your first pilot.</div>
+</div>
+<div class="note">Your information is confidential. It is used only to prepare your plan and is never shared with partners or other delegates.</div>
 </div>
 </section>
 
-<section class="wrap sec" style="padding-bottom:24px">
+<section class="wrap sec">
+<div class="eyebrow">⬡ 02 — THE ROOM</div>
+<h2>Fifty people who sign off AI decisions.</h2>
+<div class="cards">
+<div class="card"><div class="n">Who attends</div><div class="r">CEOs, COOs, CIOs and heads of digital and transformation from retail, banking, free zones, government, logistics and fast-growing companies. People who approve the budget.</div></div>
+<div class="card"><div class="n">How it stays right</div><div class="r">Every seat is confirmed after a short review. We keep the room to decision-makers so every conversation is worth having.</div></div>
+<div class="card"><div class="n">No pitches</div><div class="r">Partners support the day, each in one clear role. The content is led by practitioners who have deployed agents in real operations.</div></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap sec">
 <div class="eyebrow">⬡ WHO RUNS THIS</div>
 <h2>Run by operators, not an events company.</h2>
-<p style="font-size:20px;line-height:1.5;max-width:860px;margin:0">Neural Horizons AI builds and runs agents inside client businesses. We know where they break, which is why the day is built around a pilot you can start and a control checklist you can use.</p>
+<p class="lede">Neural Horizons AI builds and runs agents inside client businesses. We know where they break, which is why the day is built around your own plan.</p>
 <div class="cards">
 <div class="card"><div class="n">3 agentic workflows live in 60 days</div><div class="r">Order fulfilment, customer communications and inventory tracking at a regional retail group. 60 hours a week saved.</div></div>
 <div class="card"><div class="n">+50% digital performance</div><div class="r">A global asset manager with 70+ products and 400+ sales teams, after we rebuilt the digital infrastructure behind it.</div></div>
 <div class="card"><div class="n">$2.3M additional revenue</div><div class="r">FranchiseDirect.com, with a 247% increase in lead conversion.</div></div>
 </div>
-</section>
-
-<section class="wrap sec">
-<div class="eyebrow">⬡ WHAT YOU WALK AWAY WITH</div>
-<h2>Five things in your hands by 15:00.</h2>
-<div class="cards">
-<div class="card"><div class="n">1. Your use-case shortlist</div><div class="r">The agent opportunities in your business, scored by value and effort.</div></div>
-<div class="card"><div class="n">2. One scoped pilot</div><div class="r">An owner, a target, the data it needs and a go or no-go test.</div></div>
-<div class="card"><div class="n">3. A 90-day roadmap</div><div class="r">Filled in for your pilot, not a blank template.</div></div>
-<div class="card"><div class="n">4. An agent control checklist</div><div class="r">Who can stop an agent, where, and how fast. The gap the numbers above expose.</div></div>
-<div class="card"><div class="n">5. The right introductions</div><div class="r">Speed networking matched by role and challenge, plus the attendee list (Standard and Executive).</div></div>
 </div>
-<div style="font-size:18px;color:var(--muted)">Executive tickets add a 30-minute follow-up call with Neural Horizons AI within 14 days to pressure-test your pilot.</div>
 </section>
 
-<style>
-.band{background:var(--panel)}
-.sec{padding:80px 0;display:flex;flex-direction:column;gap:28px}
-.sec h2{font-size:clamp(30px,4.5vw,46px);line-height:1.1;letter-spacing:-1px}
-.row{display:flex;flex-wrap:wrap;gap:6px 32px;padding:18px 0;border-top:1px solid var(--line);font-size:20px}
-.row:last-child{border-bottom:1px solid var(--line)}
-.row .t{width:90px;font-weight:800;color:var(--green)}
-.row .d{flex:1 1 320px}
-</style>
-<section id="programme" class="band">
-<div class="wrap sec">
-<div class="eyebrow">⬡ 01 — PROGRAMME</div>
-<h2>One day. Three things you came for.</h2>
+<section id="programme" class="wrap sec">
+<div class="eyebrow">⬡ 03 — PROGRAMME</div>
+<h2>One working day. Built around your plan.</h2>
 <div>
 <div class="row"><div class="t">08:30</div><div class="d">Registration, coffee and open networking</div></div>
 <div class="row"><div class="t">09:30</div><div class="d">Keynote: from AI pilots to agents that run operations</div></div>
 <div class="row"><div class="t">10:15</div><div class="d">Panel: what UAE enterprises have actually deployed</div></div>
 <div class="row"><div class="t">11:00</div><div class="d">Speed networking: matched one-to-one introductions</div></div>
-<div class="row"><div class="t">11:30</div><div class="d">Workshop: scope your first agent in 90 minutes</div></div>
+<div class="row"><div class="t">11:30</div><div class="d"><strong>Workshop: test and sharpen your personal 90-day plan</strong></div></div>
 <div class="row"><div class="t">13:00</div><div class="d">Three client result talks</div></div>
 <div class="row"><div class="t">13:30</div><div class="d">Networking lunch with hosted tables by industry. Close at 15:00.</div></div>
 </div>
-</div>
 </section>
 
-<style>
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.card{padding:28px;background:var(--panel);border-top:4px solid var(--purple);display:flex;flex-direction:column;gap:8px}
-.card .n{font-size:22px;font-weight:800}
-.card .r{font-size:18px;line-height:1.4;color:var(--muted)}
-</style>
-<section class="wrap sec">
-<div class="eyebrow">⬡ 02 — SPEAKERS</div>
+<section class="band">
+<div class="wrap sec">
+<div class="eyebrow">⬡ 04 — SPEAKERS</div>
 <h2>Practitioners, not pitches.</h2>
 <div class="cards">
-<div class="card"><div class="n">[KEYNOTE SPEAKER]</div><div class="r">Headline keynote. To be announced.</div></div>
+<div class="card"><div class="n">Headline keynote</div><div class="r">Announced in January.</div></div>
 <div class="card"><div class="n">Ivano Iannelli</div><div class="r">CEO of TRST01 [TITLE TO CONFIRM]. Governance, data infrastructure and AI strategy across the GCC.</div></div>
 <div class="card"><div class="n">Ayesha Alafeefi</div><div class="r">Government Relations, ESG and International Delegations [TITLE TO CONFIRM]. Has represented the UAE at G20, BRICS and UN Tourism forums.</div></div>
-<div class="card"><div class="n">[PANELLIST]</div><div class="r">Retail and logistics. To be announced.</div></div>
+<div class="card"><div class="n">Industry panel</div><div class="r">Leaders from banking, retail, government and logistics. Announced in January.</div></div>
+</div>
 </div>
 </section>
 
-<style>
-.tier{padding:32px;background:var(--bg);border-top:4px solid var(--green);display:flex;flex-direction:column;gap:14px}
-.tier.exec{border-top-color:var(--purple)}
-.tier .p{font-size:44px;font-weight:800;color:var(--green)}
-.tier .i{font-size:18px;line-height:1.5;color:var(--muted)}
-</style>
-<section id="tickets" class="band">
-<div class="wrap sec">
-<div class="eyebrow">⬡ 03 — TICKETS</div>
-<h2>50 seats, by invitation. Early bird closes 5 February.</h2>
-<div class="cards">
-<div class="tier"><div style="font-size:20px;font-weight:800">Early bird</div><div class="p">AED 750</div><div class="i">Full day, workshop, lunch, and your shortlist, pilot scope, 90-day roadmap and control checklist. 15 seats.</div></div>
-<div class="tier"><div style="font-size:20px;font-weight:800">Standard</div><div class="p">AED 1,200</div><div class="i">Everything in Early bird, plus the attendee list and speed networking. 20 seats.</div></div>
-<div class="tier exec"><div style="font-size:20px;font-weight:800">Executive</div><div class="p">AED 2,500</div><div class="i">Everything in Standard, plus front-row seating, the speaker dinner the evening before and a 30-minute one-to-one with a speaker and a 30-minute follow-up call within 14 days. 10 seats.</div></div>
+<section id="tickets" class="wrap sec">
+<div class="eyebrow">⬡ 05 — YOUR SEAT</div>
+<h2>50 seats. Every one confirmed.</h2>
+<p class="lede">Every ticket includes the full day, the workshop, speed networking, lunch and your personal 90-day agentic AI plan. Early bird closes 5 February.</p>
+<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+<div class="tier"><div style="font-size:20px;font-weight:800">Early bird</div><div class="p">AED 1,500</div><div class="i">The full day and your personal plan at the best price. 12 seats.</div></div>
+<div class="tier"><div style="font-size:20px;font-weight:800">Standard</div><div class="p">AED 2,500</div><div class="i">The full day and your personal plan. 18 seats.</div></div>
+<div class="tier exec"><div style="font-size:20px;font-weight:800">Executive</div><div class="p">AED 4,500</div><div class="i">Everything in Standard, plus a 45-minute one-to-one review of your finished plan with a senior expert, and front-row seating. 10 seats.</div></div>
 </div>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px">
-<a class="btn" href="https://neuralhorizonsai.com/contact/">Request an invitation</a>
-<div style="font-size:16px;color:var(--muted)">Prices exclude 5% VAT. Refunds until 14 days before. Every seat is confirmed after a short review, so the room stays senior and selective.</div>
+<a class="btn" href="https://www.neuralhorizonsai.com/contact/">Request your seat</a>
+<div class="note" style="flex:1 1 360px">We review every request personally and reply by email. You pay once your seat is confirmed. Prices exclude 5% VAT. Refunds until 14 days before the event.</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap sec">
+<div class="eyebrow">⬡ 06 — QUESTIONS</div>
+<h2>Before you request a seat.</h2>
+<div class="cards wide">
+<div class="card plain"><div class="n">What is the intake, and who sees it?</div><div class="r">A short set of questions and key figures about your company and systems. Only the Neural Horizons AI team preparing your plan sees it, and it is never shared with partners or other delegates.</div></div>
+<div class="card plain"><div class="n">How are seats confirmed?</div><div class="r">Send your name, company and role. We review each request personally and confirm by email. You pay only after you are confirmed.</div></div>
+<div class="card plain"><div class="n">What do I take away?</div><div class="r">Your personal 90-day agentic AI plan, tested by your table, plus the new contacts who can help you deliver it.</div></div>
+<div class="card plain"><div class="n">Is this a sales event?</div><div class="r">No. Partners support the day, each in one clear role. The content is led by practitioners, and you choose who you meet.</div></div>
 </div>
 </div>
 </section>
+</main>
 
 <footer class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:56px;padding-bottom:48px;font-size:16px;color:var(--muted)">
 <div>Neural Horizons AI · Dubai</div>
