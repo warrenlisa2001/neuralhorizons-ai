@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ESG Foundation Pitch | Neural Horizons AI</title>
-<meta name="description" content="Draft pitch for the ESG Foundation launch at Abu Dhabi Sustainability Week, shared for review. Not for publication or indexing.">
+<title>How to Steer AI | Neural Horizons AI</title>
+<meta name="description" content="Draft executive presentation for Abu Dhabi Sustainability Week, shared for review. Not for publication or indexing.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://www.neuralhorizonsai.com/archive/esg-foundation-pitch/">
-<meta name="claude:search" content="An animated, full-screen presentation that pitches the ESG Foundation, a free public reading room for corporate sustainability disclosure, to an audience at Abu Dhabi Sustainability Week. Eight slides with moving documents, a four-step pipeline and an approval stamp. Navigate with arrow keys, clicks or swipes. Also known as a pitch deck or launch talk.">
+<meta name="claude:search" content="A full-screen animated executive presentation called How to Steer AI, prepared for Abu Dhabi Sustainability Week. It sets out a four-step steering model, three anonymised cases (supply chain, cyber security, retail operations), five questions for leaders, and the ESG Foundation launch. Navy and slate colours, arrow keys or swipe to move. Also known as a keynote deck or pitch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Newsreader:opsz,wght@6..72,500;6..72,700;6..72,800&display=swap" rel="stylesheet">
 <style>
-/* Plan: ESG Foundation brand. Paper and ink slides alternate, one blue spot colour, square corners, big type, constant gentle motion. */
-:root{--paper:#E8E9E6;--ink:#17191C;--blue:#0070F8;--blue-t:#0057D6;--sky:#5FC2F8;--mid:#33363A;--line:#9EA2A6;--serif:'Newsreader',Georgia,'Times New Roman',serif;--sans:'Archivo',Arial,sans-serif}
+/* Plan: executive keynote. Deep navy and soft grey slides alternate; steel blue and a muted brass are the only accents. Calm motion: fades, drawn lines, counting numbers. */
+:root{--navy:#0F1B2D;--navy2:#172A44;--paper:#E9EBEE;--text:#14233A;--steel:#3E5F86;--steel-l:#8FB0D4;--brass:#9A7640;--brass-l:#D2B27C;--mute:#4A586C;--line:#B8BFCA;--onnavy:#E9EBEE;--onnavy2:#B9C4D2;--serif:'Newsreader',Georgia,'Times New Roman',serif;--sans:'Archivo',Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#0E0F11;overflow:hidden;font-family:var(--sans);color:var(--ink)}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;overflow:hidden;background:var(--ink)}
+html,body{height:100%;background:#0A121F;overflow:hidden;font-family:var(--sans);color:var(--text)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;overflow:hidden;background:var(--navy)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.r{opacity:1!important;transform:none!important}}
 </style>
 </head>
@@ -24,263 +24,330 @@ html,body{height:100%;background:#0E0F11;overflow:hidden;font-family:var(--sans)
 <div id="stage">
 
 <style>
-.slide{position:absolute;inset:0;padding:120px 128px;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s;overflow:hidden}
-.slide.active{opacity:1;visibility:visible;transition:opacity .7s ease}
-.paper{background:var(--paper);color:var(--ink)}
-.ink{background:var(--ink);color:var(--paper)}
-.r{opacity:0;transform:translateY(48px)}
-.active .r{animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0) * 1s)}
+.slide{position:absolute;inset:0;padding:112px 128px;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s;overflow:hidden}
+.slide.active{opacity:1;visibility:visible;transition:opacity .8s ease}
+.paper{background:var(--paper);color:var(--text)}
+.dark{background:var(--navy);color:var(--onnavy)}
+.r{opacity:0;transform:translateY(32px)}
+.active .r{animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0) * 1s)}
 @keyframes rise{to{opacity:1;transform:none}}
-.eyebrow{font:600 26px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;margin-bottom:36px;color:var(--blue-t)}
-.ink .eyebrow{color:var(--sky)}
-h1,h2,.big{font-family:var(--serif);font-weight:800;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
-h2{font-size:92px}
-.lede{font:400 38px/1.35 var(--serif);max-width:1100px}
-.bar{height:10px;background:var(--blue);transform-origin:left;transform:scaleX(0)}
-.active .bar{animation:grow 1.2s cubic-bezier(.6,0,.2,1) forwards;animation-delay:calc(var(--d,0) * 1s)}
+.eyebrow{font:600 24px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;margin-bottom:32px;color:var(--steel)}
+.dark .eyebrow{color:var(--brass-l)}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.05;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:84px}
+.lede{font:400 36px/1.4 var(--serif);max-width:1000px}
+.rule{height:4px;background:var(--brass);transform-origin:left;transform:scaleX(0)}
+.dark .rule{background:var(--brass-l)}
+.active .rule{animation:grow 1.2s cubic-bezier(.6,0,.2,1) forwards;animation-delay:calc(var(--d,0) * 1s)}
 @keyframes grow{to{transform:scaleX(1)}}
 </style>
 
 <!-- 1 COVER -->
-<section class="slide ink" id="s1" data-theme="dark">
+<section class="slide dark" id="s1" data-theme="dark">
 <style>
-#s1 .grid{position:absolute;inset:-200px;background:repeating-linear-gradient(90deg,rgba(232,233,230,.07) 0 2px,transparent 2px 120px),repeating-linear-gradient(0deg,rgba(232,233,230,.07) 0 2px,transparent 2px 120px);animation:pan 24s linear infinite}
-@keyframes pan{to{transform:translate(120px,120px)}}
-#s1 .block{position:absolute;right:0;top:0;width:520px;height:100%;background:var(--blue);transform:translateX(100%);animation:slidein 1.4s cubic-bezier(.6,0,.2,1) .2s forwards}
-@keyframes slidein{to{transform:none}}
-#s1 .inner{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:1300px}
-#s1 h1{font-size:200px;margin-bottom:36px}
-#s1 .sub{font:400 56px/1.2 var(--serif);color:var(--paper);max-width:1000px}
-#s1 .sub b{color:var(--sky);font-weight:700}
-#s1 .bar{width:360px;margin:0 0 56px}
-#s1 .tag{position:absolute;right:64px;bottom:96px;width:392px;font:600 28px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);z-index:2}
-#s1 .tag span{display:block;font-size:84px;letter-spacing:0;font-family:var(--serif);font-weight:800;line-height:1;margin-bottom:16px}
+#s1 .dots{position:absolute;inset:-120px;background-image:radial-gradient(circle,rgba(185,196,210,.22) 2px,transparent 2.5px);background-size:96px 96px;animation:pan 40s linear infinite}
+@keyframes pan{to{transform:translate(96px,96px)}}
+#s1 .fade{position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 38%,rgba(15,27,45,.2) 100%)}
+#s1 .sq{position:absolute;right:140px;top:50%;width:620px;height:620px;margin-top:-310px}
+#s1 .sq i{position:absolute;inset:0;border:2px solid var(--brass-l);opacity:.55;animation:spin 60s linear infinite}
+#s1 .sq i:nth-child(2){inset:70px;border-color:var(--steel-l);animation-duration:80s;animation-direction:reverse}
+#s1 .sq i:nth-child(3){inset:140px;animation-duration:50s}
+#s1 .sq i:nth-child(4){inset:210px;border-color:var(--steel-l);animation-duration:70s;animation-direction:reverse}
+#s1 .sq b{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;background:var(--brass-l)}
+@keyframes spin{to{transform:rotate(360deg)}}
+#s1 .inner{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:1100px}
+#s1 h1{font-size:176px;margin-bottom:44px}
+#s1 .sub{font:400 50px/1.25 var(--serif);color:var(--onnavy2);max-width:920px}
+#s1 .rule{width:300px;margin-bottom:48px}
+#s1 .who{position:absolute;left:128px;bottom:112px;font:600 26px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--onnavy2)}
+#s1 .who b{color:var(--onnavy);font-weight:800}
 </style>
-<div class="grid"></div><div class="block"></div>
+<div class="dots"></div><div class="fade"></div>
+<div class="sq"><i></i><i></i><i></i><i></i><b></b></div>
 <div class="inner">
-  <p class="eyebrow r" style="--d:.5">Abu Dhabi Sustainability Week · January 2027</p>
-  <div class="bar" style="--d:.7"></div>
-  <h1 class="r" style="--d:.9">ESG<br>Foundation</h1>
-  <p class="sub r" style="--d:1.3">The public reading room for <b>disclosure</b>.</p>
+  <p class="eyebrow r" style="--d:.4">Abu Dhabi Sustainability Week · January 2027</p>
+  <div class="rule" style="--d:.6"></div>
+  <h1 class="r" style="--d:.8">How to steer AI</h1>
+  <p class="sub r" style="--d:1.2">Three cases from the region, and the questions every executive should ask first.</p>
 </div>
-<p class="tag r" style="--d:1.8"><span>Free.</span>Open to everyone. Every item linked to its source.</p>
+<p class="who r" style="--d:1.7"><b>Lisa Warren</b> · Neural Horizons AI</p>
 </section>
 
-<!-- 2 PROBLEM -->
+<!-- 2 AUDIENCE -->
 <section class="slide paper" id="s2" data-theme="light">
 <style>
-#s2 .left{position:absolute;left:128px;top:120px;width:760px}
-#s2 h2{margin-bottom:44px}
-#s2 .lede{font-size:36px}
-#s2 .area{position:absolute;left:960px;top:150px;width:880px;height:700px}
-.doc{position:absolute;width:104px;height:136px;left:var(--sx);top:var(--sy);transform:rotate(var(--sr));transition:left .9s cubic-bezier(.6,0,.2,1),top .9s cubic-bezier(.6,0,.2,1),transform .9s cubic-bezier(.6,0,.2,1)}
-.tidy .doc{left:var(--gx);top:var(--gy);transform:rotate(0deg)}
-.doc i{display:block;width:100%;height:100%;border:3px solid var(--ink);background:#F2F3F0 linear-gradient(var(--blue),var(--blue)) 0 0/100% 16px no-repeat;position:relative;animation:drift var(--dd) ease-in-out var(--dl) infinite alternate}
-.doc i::after{content:"";position:absolute;left:14px;right:14px;top:36px;height:70px;background:repeating-linear-gradient(var(--ink) 0 3px,transparent 3px 14px)}
-.tidy .doc i{animation:none}
-@keyframes drift{from{transform:translate(-16px,-12px)}to{transform:translate(16px,12px)}}
-#s2 .cap{position:absolute;left:960px;top:880px;width:880px;font:800 44px/1.1 var(--serif);height:56px}
-#s2 .cap span{position:absolute;left:0;top:0;transition:opacity .6s}
-#s2 .cap .b{opacity:0;color:var(--blue-t)}
-#s2.settled .cap .a{opacity:0}
-#s2.settled .cap .b{opacity:1}
-</style>
-<div class="left">
-  <p class="eyebrow r" style="--d:.1">The problem</p>
-  <h2 class="r" style="--d:.25">Disclosure is public. Finding it is not.</h2>
-  <p class="lede r" style="--d:.5">Reports sit on company sites, press releases on newswires, commentary in feeds. To see the whole picture you search a dozen places, then check which version is current.</p>
-</div>
-<div class="area" id="docs"></div>
-<div class="cap"><span class="a">Scattered across the web</span><span class="b">Gathered in one reading room</span></div>
-</section>
-
-<!-- 3 WHAT -->
-<section class="slide ink" id="s3" data-theme="dark">
-<style>
-#s3 h2{margin-bottom:64px;max-width:1500px}
-#s3 h2 em{font-style:normal;color:var(--sky)}
-#s3 .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
-#s3 .col{border-top:6px solid var(--paper);padding-top:28px;min-height:360px}
-#s3 .col .n{font:800 28px/1 var(--sans);letter-spacing:.14em;color:var(--sky);margin-bottom:24px}
-#s3 .col h3{font:700 48px/1.08 var(--serif);margin-bottom:20px}
-#s3 .col p{font:400 30px/1.35 var(--serif);color:#D6D8D4}
-#s3 .strip{position:absolute;left:0;right:0;bottom:0;height:120px;background:var(--blue);overflow:hidden;display:flex;align-items:center}
-#s3 .track{display:flex;white-space:nowrap;animation:scroll 34s linear infinite}
-#s3 .track span{font:800 44px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);padding-right:56px}
-@keyframes scroll{to{transform:translateX(-50%)}}
-</style>
-<p class="eyebrow r" style="--d:.1">What it is</p>
-<h2 class="r" style="--d:.25">A reading room, <em>not a rating agency.</em></h2>
-<div class="cols">
-  <div class="col r" style="--d:.6"><div class="n">01</div><h3>Reports in one archive</h3><p>Searchable, each linked to the original source.</p></div>
-  <div class="col r" style="--d:.8"><div class="n">02</div><h3>News in one stream</h3><p>Headlines and releases from approved sources.</p></div>
-  <div class="col r" style="--d:1"><div class="n">03</div><h3>Free to read</h3><p>No account, no paywall, no fee to anyone listed.</p></div>
-  <div class="col r" style="--d:1.2"><div class="n">04</div><h3>Independent</h3><p>We publish what is disclosed. We do not score or advise.</p></div>
-</div>
-<div class="strip"><div class="track" id="track"></div></div>
-</section>
-
-<!-- 4 HOW -->
-<section class="slide paper" id="s4" data-theme="light">
-<style>
-#s4 h2{margin-bottom:40px}
-#s4 .lede{margin-bottom:96px}
-#s4 .pipe{position:relative;display:grid;grid-template-columns:repeat(4,416px);height:420px}
-#s4 .line{position:absolute;left:60px;top:57px;width:1248px;height:6px;background:var(--line)}
-#s4 .fill{position:absolute;left:60px;top:57px;width:1248px;height:6px;background:var(--blue);transform-origin:left;transform:scaleX(0)}
-.active #s4 .fill,#s4.active .fill{animation:grow 4.2s linear .6s forwards}
-#s4 .pkt{position:absolute;left:60px;top:44px;width:32px;height:32px;background:var(--ink);opacity:0}
-#s4.active .pkt{animation:travel 2.8s linear 5.2s infinite}
-@keyframes travel{0%{left:60px;opacity:1}90%{opacity:1}100%{left:1290px;opacity:0}}
-#s4 .step{position:relative}
-#s4 .node{width:120px;height:120px;border:6px solid var(--ink);background:var(--paper);font:800 56px/108px var(--serif);text-align:center;position:relative;z-index:2}
-#s4.active .node{animation:lit .5s ease forwards;animation-delay:calc(.6s + var(--k) * 1.4s)}
-@keyframes lit{to{background:var(--blue);border-color:var(--blue);color:var(--paper)}}
-#s4 .step h3{font:800 54px/1.05 var(--serif);margin:36px 0 14px}
-#s4 .step p{font:400 30px/1.35 var(--serif);max-width:340px;color:var(--mid)}
-#s4 .step .who{display:inline-block;margin-top:20px;font:600 24px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;border:3px solid var(--ink)}
-#s4 .step.person .who{background:var(--ink);color:var(--paper)}
-</style>
-<p class="eyebrow r" style="--d:.1">How it works</p>
-<h2 class="r" style="--d:.25">Machines find. People decide.</h2>
-<p class="lede r" style="--d:.45">Every item passes a named reviewer before anyone can read it.</p>
-<div class="pipe">
-  <div class="line"></div><div class="fill"></div><div class="pkt"></div>
-  <div class="step r" style="--d:.6;--k:0"><div class="node" style="--k:0">1</div><h3>Find</h3><p>The site watches report pages and approved news sources.</p><span class="who">Automatic</span></div>
-  <div class="step person r" style="--d:.8;--k:1"><div class="node" style="--k:1">2</div><h3>Review</h3><p>A person looks at every candidate. Nothing goes live on a machine's say-so.</p><span class="who">A person</span></div>
-  <div class="step person r" style="--d:1;--k:2"><div class="node" style="--k:2">3</div><h3>Approve</h3><p>A named reviewer accepts it, with the original file and link kept.</p><span class="who">A named person</span></div>
-  <div class="step r" style="--d:1.2;--k:3"><div class="node" style="--k:3">4</div><h3>Read</h3><p>It appears in the archive and news stream, with its source and date.</p><span class="who">You</span></div>
-</div>
-</section>
-
-<!-- 5 TRUST -->
-<section class="slide ink" id="s5" data-theme="dark">
-<style>
-#s5 .wrap{display:grid;grid-template-columns:1fr 560px;gap:96px;align-items:center;height:100%}
-#s5 h2{font-size:104px;margin-bottom:56px}
-#s5 h2 em{font-style:normal;color:var(--sky)}
-#s5 ul{list-style:none;display:flex;flex-direction:column;gap:22px}
-#s5 li{font:400 36px/1.3 var(--serif);padding-left:56px;position:relative;color:#E2E4E0}
-#s5 li::before{content:"";position:absolute;left:0;top:12px;width:30px;height:16px;border-left:6px solid var(--sky);border-bottom:6px solid var(--sky);transform:rotate(-45deg) scale(0)}
-#s5.active li::before{animation:tick .4s ease forwards;animation-delay:calc(var(--d) * 1s + .5s)}
-@keyframes tick{to{transform:rotate(-45deg) scale(1)}}
-#s5 .card{border:6px solid var(--paper);padding:40px 40px 48px;position:relative;background:#1F2226;height:620px}
-#s5 .card .k{font:600 24px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-bottom:28px}
-#s5 .card .t{font:800 48px/1.1 var(--serif);margin-bottom:36px}
-#s5 .card .ln{height:14px;background:#3A3E43;margin-bottom:18px}
-#s5 .card .ln:nth-of-type(2){width:92%}#s5 .card .ln:nth-of-type(3){width:78%}#s5 .card .ln:nth-of-type(4){width:86%}
-#s5 .card .src{position:absolute;left:40px;bottom:44px;font:600 24px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#B8BBB7}
-#s5 .stamp{position:absolute;right:-30px;bottom:150px;border:10px solid var(--blue);background:var(--ink);color:var(--sky);font:800 64px/1 var(--sans);letter-spacing:.06em;padding:20px 28px;transform:rotate(-6deg) scale(2.4);opacity:0}
-#s5.active .stamp{animation:stamp .5s cubic-bezier(.3,1.4,.5,1) 1.6s forwards}
-@keyframes stamp{to{transform:rotate(-6deg) scale(1);opacity:1}}
-#s5 .stamp small{display:block;font:600 22px/1 var(--sans);letter-spacing:.14em;margin-top:12px;color:var(--paper)}
+#s2 .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:120px;height:100%;align-items:center}
+#s2 h2{font-size:100px;margin-bottom:48px}
+#s2 .pts{display:flex;flex-direction:column}
+#s2 .pt{display:grid;grid-template-columns:96px 1fr;align-items:baseline;padding:36px 0;border-top:2px solid var(--line)}
+#s2 .pt:last-child{border-bottom:2px solid var(--line)}
+#s2 .pt span{font:800 28px/1 var(--sans);letter-spacing:.12em;color:var(--brass)}
+#s2 .pt p{font:700 46px/1.15 var(--serif);color:var(--text)}
+#s2 .pt small{display:block;font:400 30px/1.35 var(--serif);color:var(--mute);margin-top:12px;font-weight:400}
 </style>
 <div class="wrap">
   <div>
-    <p class="eyebrow r" style="--d:.1">Why you can trust it</p>
-    <h2 class="r" style="--d:.25">Nothing is published until <em>a named person</em> approves it.</h2>
-    <ul>
-      <li class="r" style="--d:.7">Sources are approved before they are ever read.</li>
-      <li class="r" style="--d:.9">Extracted figures stay proposals until a reviewer accepts them.</li>
-      <li class="r" style="--d:1.1">Every item links back to its origin.</li>
-      <li class="r" style="--d:1.3">Corrections are welcome and fixed in the open.</li>
-    </ul>
+    <p class="eyebrow r" style="--d:.1">Who this is for</p>
+    <h2 class="r" style="--d:.25">Leaders who answer for what AI does.</h2>
+    <p class="lede r" style="--d:.55">AI is moving into supply chains, security and reporting faster than governance is. The question for leadership is not whether to use it. It is who steers it.</p>
   </div>
-  <div class="card r" style="--d:.5">
-    <div class="k">Report · Candidate</div>
-    <div class="t">Sustainability report</div>
-    <div class="ln"></div><div class="ln"></div><div class="ln"></div>
-    <div class="src">Source link kept</div>
-    <div class="stamp">APPROVED<small>By a named reviewer</small></div>
+  <div class="pts">
+    <div class="pt r" style="--d:.7"><span>01</span><p>You own the outcome<small>Whatever the system does, it does in your name.</small></p></div>
+    <div class="pt r" style="--d:.95"><span>02</span><p>You do not write the code<small>You decide where AI acts and where it stops.</small></p></div>
+    <div class="pt r" style="--d:1.2"><span>03</span><p>You need to ask the right questions<small>We will give you five, and three cases to test them on.</small></p></div>
   </div>
 </div>
 </section>
 
-<!-- 6 WHO -->
-<section class="slide paper" id="s6" data-theme="light">
+<!-- 3 MODEL -->
+<section class="slide dark" id="s3" data-theme="dark">
 <style>
-#s6 h2{margin-bottom:72px}
-#s6 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:6px solid var(--ink)}
-#s6 .tile{padding:44px 36px 48px;min-height:520px;border-right:2px solid var(--line);position:relative;transition:background .35s,color .35s;overflow:hidden}
-#s6 .tile:last-child{border-right:0}
-#s6 .tile::before{content:"";position:absolute;left:0;right:0;bottom:0;height:0;background:var(--blue);transition:height .45s cubic-bezier(.6,0,.2,1);z-index:0}
-#s6 .tile:hover::before,#s6 .tile.hot::before{height:100%}
-#s6 .tile>*{position:relative;z-index:1}
-#s6 .tile .n{font:800 28px/1 var(--sans);letter-spacing:.14em;color:var(--blue-t);margin-bottom:40px;transition:color .3s}
-#s6 .tile h3{font:800 60px/1.02 var(--serif);margin-bottom:28px;transition:color .3s}
-#s6 .tile p{font:400 32px/1.35 var(--serif);color:var(--mid);transition:color .3s}
-#s6 .tile:hover .n,#s6 .tile.hot .n,#s6 .tile:hover h3,#s6 .tile.hot h3,#s6 .tile:hover p,#s6 .tile.hot p{color:var(--paper)}
+#s3 h2{margin-bottom:24px;max-width:1500px}
+#s3 .lede{color:var(--onnavy2);margin-bottom:110px}
+#s3 .flow{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:48px}
+#s3 .flow::before{content:"";position:absolute;left:0;right:0;top:34px;height:3px;background:#2A3C57}
+#s3 .flow::after{content:"";position:absolute;left:0;top:34px;height:3px;width:100%;background:var(--brass-l);transform-origin:left;transform:scaleX(0)}
+#s3.active .flow::after{animation:grow 3.6s linear .8s forwards}
+#s3 .st .n{width:68px;height:68px;border:3px solid #2A3C57;background:var(--navy);font:800 30px/62px var(--serif);text-align:center;position:relative;z-index:2;color:var(--onnavy2)}
+#s3.active .st .n{animation:lit .5s ease forwards;animation-delay:calc(.8s + var(--k) * 1.2s)}
+@keyframes lit{to{background:var(--brass-l);border-color:var(--brass-l);color:var(--navy)}}
+#s3 .st h3{font-size:56px;margin:40px 0 18px}
+#s3 .st p{font:400 32px/1.38 var(--serif);color:var(--onnavy2)}
 </style>
-<p class="eyebrow r" style="--d:.1">Who it is for</p>
-<h2 class="r" style="--d:.25">Anyone who needs to read the disclosure.</h2>
-<div class="tiles">
-  <div class="tile r" style="--d:.5"><div class="n">A</div><h3>Investors and lenders</h3><p>The report and the headline in one search, not ten.</p></div>
-  <div class="tile r" style="--d:.7"><div class="n">B</div><h3>Companies</h3><p>Be found accurately, with your own words and your own link.</p></div>
-  <div class="tile r" style="--d:.9"><div class="n">C</div><h3>Regulators and researchers</h3><p>A consistent public record you can cite.</p></div>
-  <div class="tile r" style="--d:1.1"><div class="n">D</div><h3>Journalists and the public</h3><p>A plain, free place to start.</p></div>
+<p class="eyebrow r" style="--d:.1">The steering model</p>
+<h2 class="r" style="--d:.25">Four things only a leader can set.</h2>
+<p class="lede r" style="--d:.45">The same four hold whether AI is moving stock, testing a system or reading a report.</p>
+<div class="flow">
+  <div class="st r" style="--d:.7"><div class="n" style="--k:0">1</div><h3>Set the question</h3><p>Name the decision AI is helping with, and the one it is not.</p></div>
+  <div class="st r" style="--d:.9"><div class="n" style="--k:1">2</div><h3>Verify the data</h3><p>Check what it reads against the ground, not the official report.</p></div>
+  <div class="st r" style="--d:1.1"><div class="n" style="--k:2">3</div><h3>Name the owner</h3><p>A person is accountable for every output that acts.</p></div>
+  <div class="st r" style="--d:1.3"><div class="n" style="--k:3">4</div><h3>Prove, then scale</h3><p>Start narrow, measure the result, then widen.</p></div>
 </div>
 </section>
 
-<!-- 7 JOIN -->
-<section class="slide ink" id="s7" data-theme="dark">
+<!-- 4 CASE 1 -->
+<section class="slide paper case" id="s4" data-theme="light">
 <style>
-#s7 h2{margin-bottom:72px}
-#s7 .rows{display:flex;flex-direction:column}
-#s7 .row{display:grid;grid-template-columns:600px 1fr 80px;align-items:center;column-gap:48px;padding:44px 0;border-top:3px solid #4A4E53;position:relative}
-#s7 .row::before{content:"";position:absolute;left:0;top:-3px;height:3px;width:100%;background:var(--sky);transform:scaleX(0);transform-origin:left}
-#s7.active .row::before{animation:grow 1s cubic-bezier(.6,0,.2,1) forwards;animation-delay:calc(var(--d) * 1s + .2s)}
-#s7 .row:last-child{border-bottom:3px solid #4A4E53}
-#s7 .row h3{font:800 88px/1 var(--serif);white-space:nowrap}
-#s7 .row p{font:400 36px/1.3 var(--serif);color:#D6D8D4;max-width:760px}
-#s7 .row .arr{font:800 72px/1 var(--sans);color:var(--sky);justify-self:end;text-align:right;animation:nudge 1.6s ease-in-out infinite}
-@keyframes nudge{50%{transform:translateX(18px)}}
-#s7 .url{margin-top:56px;font:800 60px/1 var(--sans);letter-spacing:.02em;color:var(--sky)}
+.case .cols{display:grid;grid-template-columns:860px 1fr;gap:96px;height:100%}
+.case h2{font-size:68px;margin-bottom:44px}
+.case .blk{padding:20px 0;border-top:2px solid var(--line)}
+.case .blk:last-child{border-bottom:2px solid var(--line)}
+.case .blk h4{font:600 22px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--steel);margin-bottom:12px}
+.case .blk p{font:400 28px/1.38 var(--serif);color:var(--text)}
+.case .vis{position:relative;align-self:center;height:720px}
+#s4 svg{width:100%;height:100%;overflow:visible}
+#s4 .nd rect{fill:var(--paper);stroke:var(--text);stroke-width:3}
+#s4 .nd text{font:600 26px var(--sans);fill:var(--text)}
+#s4 .ln{stroke:var(--steel);stroke-width:3;fill:none;stroke-dasharray:420;stroke-dashoffset:420}
+#s4.active .ln{animation:dash 1.2s ease forwards;animation-delay:calc(.9s + var(--i) * .25s)}
+@keyframes dash{to{stroke-dashoffset:0}}
+#s4 .nd{opacity:0}
+#s4.active .nd{animation:fadein .7s ease forwards;animation-delay:calc(.5s + var(--i) * .2s)}
+@keyframes fadein{to{opacity:1}}
+#s4 .ag{opacity:0}
+#s4.active .ag{animation:fadein .8s ease 2.4s forwards}
+#s4 .ag rect{fill:var(--navy);stroke:var(--navy)}
+#s4 .ag text{fill:var(--onnavy);font:700 40px var(--serif)}
+#s4 .ag .s{font:400 24px var(--sans);fill:var(--brass-l)}
+#s4 .pulse{fill:none;stroke:var(--brass);stroke-width:3;opacity:0}
+#s4.active .pulse{animation:pulse 2.6s ease-out 3.2s infinite}
+@keyframes pulse{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.18)}}
+#s4 .pulse{transform-box:fill-box;transform-origin:center}
 </style>
-<p class="eyebrow r" style="--d:.1">Take part</p>
-<h2 class="r" style="--d:.25">Three ways to start today.</h2>
-<div class="rows">
-  <div class="row r" style="--d:.5"><h3>Read</h3><p>Search the archive. It is free and needs no account.</p><span class="arr">→</span></div>
-  <div class="row r" style="--d:.8"><h3>Subscribe</h3><p>New reports and news by email. You confirm once and can leave at any time.</p><span class="arr">→</span></div>
-  <div class="row r" style="--d:1.1"><h3>Contribute</h3><p>Send a report, a correction or a source for us to review.</p><span class="arr">→</span></div>
+<div class="cols">
+  <div>
+    <p class="eyebrow r" style="--d:.1">Case 1 · Supply chain</p>
+    <h2 class="r" style="--d:.25">Five systems, no single version of the truth.</h2>
+    <div class="blk r" style="--d:.55"><h4>The situation</h4><p>A family-owned regional group ran its supply chain across five systems that did not agree with one another.</p></div>
+    <div class="blk r" style="--d:.8"><h4>How it was steered</h4><p>We audited the data first and checked reported numbers against the ground, then built a live agent for warehouse capacity planning.</p></div>
+    <div class="blk r" style="--d:1.05"><h4>The leadership decision</h4><p>Where to point the agent first, and who signs off the numbers it uses.</p></div>
+  </div>
+  <div class="vis">
+    <svg viewBox="0 0 780 720" aria-label="Five systems feeding one agent">
+      <g class="nd" style="--i:0"><rect x="0" y="20" width="320" height="86"/><text x="28" y="73">ERP</text></g>
+      <g class="nd" style="--i:1"><rect x="0" y="162" width="320" height="86"/><text x="28" y="215">Business applications</text></g>
+      <g class="nd" style="--i:2"><rect x="0" y="304" width="320" height="86"/><text x="28" y="357">Field sales</text></g>
+      <g class="nd" style="--i:3"><rect x="0" y="446" width="320" height="86"/><text x="28" y="499">Dispatch</text></g>
+      <g class="nd" style="--i:4"><rect x="0" y="588" width="320" height="86"/><text x="28" y="641">Spreadsheets</text></g>
+      <path class="ln" style="--i:0" d="M320 63 C440 63 440 347 540 347"/>
+      <path class="ln" style="--i:1" d="M320 205 C430 205 440 347 540 347"/>
+      <path class="ln" style="--i:2" d="M320 347 L540 347"/>
+      <path class="ln" style="--i:3" d="M320 489 C430 489 440 347 540 347"/>
+      <path class="ln" style="--i:4" d="M320 631 C440 631 440 347 540 347"/>
+      <g class="ag"><rect x="540" y="237" width="240" height="220"/><text x="570" y="330">Agent</text><text class="s" x="570" y="374">Warehouse</text><text class="s" x="570" y="408">capacity planning</text></g>
+      <rect class="pulse" x="540" y="237" width="240" height="220"/>
+    </svg>
+  </div>
 </div>
-<p class="url r" style="--d:1.5">esgfoundation.org</p>
 </section>
 
-<!-- 8 CLOSE -->
+<!-- 5 CASE 2 -->
+<section class="slide paper case" id="s5" data-theme="light">
+<style>
+#s5 .step{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:32px;height:132px;position:relative}
+#s5 .step .mk{width:60px;height:60px;border:3px solid var(--line);background:var(--paper);position:relative;z-index:2;transition:none}
+#s5.active .step .mk{animation:mk .5s ease forwards;animation-delay:calc(.9s + var(--i) * .75s)}
+@keyframes mk{to{background:var(--navy);border-color:var(--navy)}}
+#s5 .step p{font:700 38px/1.15 var(--serif);color:var(--mute)}
+#s5.active .step p{animation:tx .5s ease forwards;animation-delay:calc(.9s + var(--i) * .75s)}
+@keyframes tx{to{color:var(--text)}}
+#s5 .step:not(:last-child)::after{content:"";position:absolute;left:28px;top:96px;width:4px;height:72px;background:var(--line);z-index:1}
+#s5 .step .badge{font:600 20px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--steel);display:block;margin-top:8px}
+#s5 .step.person p{position:relative}
+</style>
+<div class="cols">
+  <div>
+    <p class="eyebrow r" style="--d:.1">Case 2 · Cyber security</p>
+    <h2 class="r" style="--d:.25">An independent look at a national platform.</h2>
+    <div class="blk r" style="--d:.55"><h4>The situation</h4><p>A government digital platform in Central Africa needed an independent view of how well it could withstand attack.</p></div>
+    <div class="blk r" style="--d:.8"><h4>How it was steered</h4><p>Written authorisation and agreed rules came first. AI speeds the testing. A person verifies every finding before it is reported.</p></div>
+    <div class="blk r" style="--d:1.05"><h4>The leadership decision</h4><p>Who authorises the test, and what is out of bounds.</p></div>
+  </div>
+  <div class="vis" style="display:flex;flex-direction:column;justify-content:center">
+    <div class="step" style="--i:0"><div class="mk"></div><p>Written authorisation</p></div>
+    <div class="step" style="--i:1"><div class="mk"></div><p>Rules of engagement agreed</p></div>
+    <div class="step" style="--i:2"><div class="mk"></div><p>Automated testing<span class="badge">AI assisted</span></p></div>
+    <div class="step person" style="--i:3"><div class="mk"></div><p>Every finding verified<span class="badge">By a person</span></p></div>
+    <div class="step" style="--i:4"><div class="mk"></div><p>Executive summary and priorities</p></div>
+  </div>
+</div>
+</section>
+
+<!-- 6 CASE 3 -->
+<section class="slide paper case" id="s6" data-theme="light">
+<style>
+#s6 .stat{display:grid;grid-template-columns:330px 1fr;align-items:center;gap:24px;padding:34px 0;border-top:2px solid var(--line)}
+#s6 .stat:last-of-type{border-bottom:2px solid var(--line)}
+#s6 .stat .v{font:800 170px/1 var(--serif);color:var(--navy);font-variant-numeric:tabular-nums;text-align:right;padding-right:16px}
+#s6 .stat .l{font:400 30px/1.3 var(--serif);color:var(--mute)}
+#s6 .stat .l b{display:block;font:700 40px/1.15 var(--serif);letter-spacing:0;text-transform:none;color:var(--text);margin-bottom:8px}
+#s6 .note{margin-top:28px;font:600 24px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+</style>
+<div class="cols">
+  <div>
+    <p class="eyebrow r" style="--d:.1">Case 3 · Retail operations</p>
+    <h2 class="r" style="--d:.25">From proof of concept to live in sixty days.</h2>
+    <div class="blk r" style="--d:.55"><h4>The situation</h4><p>A regional retail group spent its week on order fulfilment, customer communication and inventory tracking.</p></div>
+    <div class="blk r" style="--d:.8"><h4>How it was steered</h4><p>Three supervised workflows, with people able to step in at any point, and a clear measure of success from the start.</p></div>
+    <div class="blk r" style="--d:1.05"><h4>The leadership decision</h4><p>Which workflows to start with, and what counts as success.</p></div>
+  </div>
+  <div class="vis" style="display:flex;flex-direction:column;justify-content:center">
+    <div class="stat r" style="--d:.7"><div class="v" data-count="3">0</div><div class="l"><b>Workflows</b>Orders, customer messages, inventory</div></div>
+    <div class="stat r" style="--d:.95"><div class="v" data-count="60">0</div><div class="l"><b>Days</b>Proof of concept to go-live</div></div>
+    <div class="stat r" style="--d:1.2"><div class="v" data-count="60">0</div><div class="l"><b>Hours a week</b>Saved</div></div>
+    <p class="note r" style="--d:1.6">Return visible in the first month</p>
+  </div>
+</div>
+</section>
+
+<!-- 7 PATTERN -->
+<section class="slide dark" id="s7" data-theme="dark">
+<style>
+#s7 h2{margin-bottom:64px}
+#s7 .tbl{display:grid;grid-template-columns:300px repeat(3,1fr);column-gap:40px}
+#s7 .tbl>div{padding:30px 0;border-top:2px solid #2A3C57;font:400 31px/1.35 var(--serif);color:var(--onnavy)}
+#s7 .tbl .h{font:600 22px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--brass-l);border-top:0;padding-bottom:20px}
+#s7 .tbl .k{font:600 22px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--onnavy2);padding-top:36px}
+#s7 .tbl .c{border-top-color:var(--brass-l)}
+</style>
+<p class="eyebrow r" style="--d:.1">What the three share</p>
+<h2 class="r" style="--d:.25">Different sectors, the same discipline.</h2>
+<div class="tbl">
+  <div class="h r" style="--d:.5"></div><div class="h r" style="--d:.5">Supply chain</div><div class="h r" style="--d:.5">Cyber security</div><div class="h r" style="--d:.5">Retail operations</div>
+  <div class="k r" style="--d:.7">Started narrow</div><div class="r" style="--d:.7">One planning problem, in one warehouse setting</div><div class="r" style="--d:.7">One platform, with written authorisation</div><div class="r" style="--d:.7">Three workflows, with a sixty-day clock</div>
+  <div class="k r" style="--d:1">Data checked</div><div class="r" style="--d:1">Reported numbers tested against the ground</div><div class="r" style="--d:1">Automated results re-tested by hand</div><div class="r" style="--d:1">Outcomes measured against a stated target</div>
+  <div class="k r" style="--d:1.3">A person in charge</div><div class="r" style="--d:1.3">Leadership signs off the numbers the agent uses</div><div class="r" style="--d:1.3">A person verifies every finding</div><div class="r" style="--d:1.3">People can step in at any point</div>
+</div>
+</section>
+
+<!-- 8 QUESTIONS -->
 <section class="slide paper" id="s8" data-theme="light">
 <style>
-#s8 .sweep{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--blue);transform:translateX(-101%)}
-#s8.active .sweep{animation:sweep 1.6s cubic-bezier(.7,0,.2,1) .1s forwards}
+#s8 h2{margin-bottom:56px}
+#s8 .qs{display:flex;flex-direction:column}
+#s8 .q{display:grid;grid-template-columns:120px 1fr;align-items:center;padding:30px 0;border-top:2px solid var(--line);position:relative}
+#s8 .q:last-child{border-bottom:2px solid var(--line)}
+#s8 .q::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:100%;background:var(--brass);transform:scaleX(0);transform-origin:left}
+#s8.active .q::before{animation:grow 1s cubic-bezier(.6,0,.2,1) forwards;animation-delay:calc(var(--d) * 1s + .1s)}
+#s8 .q span{font:800 44px/1 var(--serif);color:var(--brass)}
+#s8 .q p{font:700 48px/1.15 var(--serif);color:var(--text)}
+</style>
+<p class="eyebrow r" style="--d:.1">Before AI acts for you</p>
+<h2 class="r" style="--d:.25">Five questions for every leader.</h2>
+<div class="qs">
+  <div class="q r" style="--d:.5"><span>1</span><p>What decision is it making, or helping to make?</p></div>
+  <div class="q r" style="--d:.75"><span>2</span><p>What data does it read, and who has verified it?</p></div>
+  <div class="q r" style="--d:1"><span>3</span><p>Which named person is accountable for the result?</p></div>
+  <div class="q r" style="--d:1.25"><span>4</span><p>What happens when it is wrong, and who finds out first?</p></div>
+  <div class="q r" style="--d:1.5"><span>5</span><p>What is the stop rule: when do we pause it?</p></div>
+</div>
+</section>
+
+<!-- 9 ESG FOUNDATION -->
+<section class="slide dark" id="s9" data-theme="dark">
+<style>
+#s9 h2{max-width:1500px;margin-bottom:24px;font-size:76px}
+#s9 .lede{color:var(--onnavy2);margin-bottom:72px}
+#s9 .pipe{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:48px}
+#s9 .pipe::before{content:"";position:absolute;left:0;right:0;top:34px;height:3px;background:#2A3C57}
+#s9 .pipe::after{content:"";position:absolute;left:0;top:34px;height:3px;width:100%;background:var(--brass-l);transform-origin:left;transform:scaleX(0)}
+#s9.active .pipe::after{animation:grow 3.4s linear .8s forwards}
+#s9 .st .n{width:68px;height:68px;border:3px solid #2A3C57;background:var(--navy);font:800 30px/62px var(--serif);text-align:center;position:relative;z-index:2;color:var(--onnavy2)}
+#s9.active .st .n{animation:lit .5s ease forwards;animation-delay:calc(.8s + var(--k) * 1.1s)}
+#s9 .st h3{font-size:52px;margin:36px 0 14px}
+#s9 .st p{font:400 30px/1.38 var(--serif);color:var(--onnavy2)}
+#s9 .st .who{display:inline-block;margin-top:22px;font:600 22px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:10px 14px;border:2px solid #3A4E6B;color:var(--onnavy2)}
+#s9 .st.p .who{border-color:var(--brass-l);color:var(--brass-l)}
+#s9 .foot{margin-top:36px;font:600 28px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--onnavy2)}
+#s9 .foot b{color:var(--onnavy);font-weight:800}
+</style>
+<p class="eyebrow r" style="--d:.1">The same rule, in public</p>
+<h2 class="r" style="--d:.25">ESG Foundation: the public reading room for disclosure.</h2>
+<p class="lede r" style="--d:.45">Free for everyone to read. AI finds the material. A named person approves it.</p>
+<div class="pipe">
+  <div class="st r" style="--d:.7"><div class="n" style="--k:0">1</div><h3>Find</h3><p>Company report pages and approved news sources are watched.</p><span class="who">Automatic</span></div>
+  <div class="st p r" style="--d:.9"><div class="n" style="--k:1">2</div><h3>Review</h3><p>A person looks at every candidate.</p><span class="who">A person</span></div>
+  <div class="st p r" style="--d:1.1"><div class="n" style="--k:2">3</div><h3>Approve</h3><p>A named reviewer accepts it, with the source linked.</p><span class="who">A named person</span></div>
+  <div class="st r" style="--d:1.3"><div class="n" style="--k:3">4</div><h3>Read</h3><p>It appears in the archive, with its source and date.</p><span class="who">You</span></div>
+</div>
+<p class="foot r" style="--d:1.7"><b>esgfoundation.org</b> · Launching at Sustainability Week</p>
+</section>
+
+<!-- 10 CLOSE -->
+<section class="slide paper" id="s10" data-theme="light">
+<style>
+#s10 .sweep{position:absolute;inset:0;background:var(--navy);transform:translateX(-101%)}
+#s10.active .sweep{animation:sweep 1.8s cubic-bezier(.7,0,.2,1) .1s forwards}
 @keyframes sweep{0%{transform:translateX(-101%)}50%{transform:none}100%{transform:translateX(101%)}}
-#s8 .inner{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center}
-#s8 h2{font-size:168px;max-width:1500px;margin-bottom:64px}
-#s8 h2 em{font-style:normal;color:var(--blue-t)}
-#s8 .lede{font-size:48px;margin-bottom:56px}
-#s8 .url{font:800 56px/1 var(--sans);letter-spacing:.02em}
-#s8 .url span{display:inline-block;border-bottom:10px solid var(--blue);padding-bottom:8px}
+#s10 .inner{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center}
+#s10 h2{font-size:152px;max-width:1500px;margin-bottom:56px}
+#s10 h2 em{font-style:normal;color:var(--steel)}
+#s10 .lede{font-size:46px;margin-bottom:64px;max-width:1200px}
+#s10 .contact{display:flex;gap:96px;font:600 28px/1.5 var(--sans);letter-spacing:.06em;color:var(--mute)}
+#s10 .contact b{display:block;font:800 30px/1.4 var(--sans);letter-spacing:.04em;color:var(--text)}
 </style>
 <div class="inner">
-  <h2 class="r" style="--d:1.5">Disclosure only counts if people can <em>read it.</em></h2>
-  <p class="lede r" style="--d:1.9">The reading room is open. Come and look, and tell us what is missing.</p>
-  <p class="url r" style="--d:2.2"><span>esgfoundation.org</span></p>
+  <h2 class="r" style="--d:1.6">AI should be steered, <em>not just switched on.</em></h2>
+  <p class="lede r" style="--d:2">Set the question. Verify the data. Name the owner. Prove it, then scale.</p>
+  <div class="contact r" style="--d:2.3"><div><b>Lisa Warren</b>Neural Horizons AI · neuralhorizonsai.com</div><div><b>ESG Foundation</b>esgfoundation.org</div></div>
 </div>
 <div class="sweep"></div>
 </section>
 
 <style>
-#ui{position:absolute;inset:0;pointer-events:none;z-index:10;--c:var(--paper)}
-#ui[data-theme="light"]{--c:var(--ink)}
-#prog{position:absolute;left:0;top:0;height:8px;background:var(--blue);width:0;transition:width .6s cubic-bezier(.6,0,.2,1)}
-#count{position:absolute;right:64px;bottom:44px;font:800 26px/1 var(--sans);letter-spacing:.14em;color:var(--c);transition:color .4s}
-#brand{position:absolute;left:128px;bottom:44px;font:600 22px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--c);opacity:.75;transition:color .4s}
-.nav{position:absolute;top:0;bottom:0;width:20%;pointer-events:auto;cursor:pointer;background:none;border:0}
+#ui{position:absolute;inset:0;pointer-events:none;z-index:10;--c:var(--onnavy2)}
+#ui[data-theme="light"]{--c:var(--mute)}
+#prog{position:absolute;left:0;top:0;height:6px;background:var(--brass);width:0;transition:width .7s cubic-bezier(.6,0,.2,1)}
+#count{position:absolute;right:64px;bottom:44px;font:800 24px/1 var(--sans);letter-spacing:.14em;color:var(--c);transition:color .4s}
+#brand{position:absolute;left:128px;bottom:44px;font:600 20px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--c);opacity:.8;transition:color .4s}
+.nav{position:absolute;top:0;bottom:0;width:18%;pointer-events:auto;cursor:pointer;background:none;border:0}
 .nav.p{left:0}.nav.n{right:0}
-.nav:focus-visible{outline:4px solid var(--blue);outline-offset:-8px}
+.nav:focus-visible{outline:4px solid var(--brass);outline-offset:-8px}
 </style>
 <div id="ui" data-theme="dark">
   <div id="prog"></div>
-  <div id="brand">ESG Foundation</div>
-  <div id="count">01 / 08</div>
+  <div id="brand">How to steer AI</div>
+  <div id="count">01 / 10</div>
   <button class="nav p" id="prev" aria-label="Previous slide"></button>
   <button class="nav n" id="next" aria-label="Next slide"></button>
 </div>
@@ -289,44 +356,35 @@ h2{font-size:92px}
 <script>
 (function(){
   var stage=document.getElementById('stage'),slides=[].slice.call(document.querySelectorAll('.slide')),ui=document.getElementById('ui'),
-      prog=document.getElementById('prog'),count=document.getElementById('count'),cur=-1,timer=null;
+      prog=document.getElementById('prog'),count=document.getElementById('count'),cur=-1,raf=null;
   function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+s+')'}
   addEventListener('resize',fit);fit();
-
-  /* slide 2: scattered documents that settle into a grid */
-  var area=document.getElementById('docs'),seed=11;
-  function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
-  for(var i=0;i<24;i++){
-    var el=document.createElement('div');el.className='doc';
-    el.style.setProperty('--sx',(rnd()*770).toFixed(0)+'px');
-    el.style.setProperty('--sy',(rnd()*560).toFixed(0)+'px');
-    el.style.setProperty('--sr',((rnd()-.5)*80).toFixed(0)+'deg');
-    el.style.setProperty('--gx',((i%6)*144+8)+'px');
-    el.style.setProperty('--gy',(Math.floor(i/6)*170+10)+'px');
-    el.style.transitionDelay=(i*40)+'ms';
-    el.innerHTML='<i style="--dd:'+(3+rnd()*3).toFixed(2)+'s;--dl:-'+(rnd()*4).toFixed(2)+'s"></i>';
-    area.appendChild(el);
-  }
-  /* slide 3: scrolling strip */
-  var words=['Annual reports','Sustainability reports','Press releases','Announcements','Policy updates'],t='';
-  for(var k=0;k<2;k++)for(var j=0;j<words.length*2;j++)t+='<span>'+words[j%words.length]+' ·</span>';
-  document.getElementById('track').innerHTML=t;
-  /* slide 6: tiles light up in turn while idle */
-  var tiles=[].slice.call(document.querySelectorAll('#s6 .tile')),hot=-1,hotTimer=null;
-
   function pad(n){return (n<10?'0':'')+n}
+  function runCounters(slide){
+    var els=[].slice.call(slide.querySelectorAll('[data-count]'));
+    els.forEach(function(e){e.textContent='0'});
+    if(!els.length)return;
+    var t0=null,delay=900,dur=1800;
+    function step(ts){
+      if(t0===null)t0=ts;
+      var el=ts-t0-delay;
+      els.forEach(function(e){
+        var to=parseInt(e.getAttribute('data-count'),10),p=Math.max(0,Math.min(1,el/dur)),k=1-Math.pow(1-p,3);
+        e.textContent=Math.round(to*k);
+      });
+      if(el<dur)raf=requestAnimationFrame(step);
+    }
+    raf=requestAnimationFrame(step);
+  }
   function show(n){
     n=Math.max(0,Math.min(slides.length-1,n));if(n===cur)return;
-    clearTimeout(timer);clearInterval(hotTimer);
+    if(raf)cancelAnimationFrame(raf);
     slides.forEach(function(s,i){s.classList.toggle('active',i===n)});
     cur=n;
     ui.setAttribute('data-theme',slides[n].getAttribute('data-theme'));
     prog.style.width=((n+1)/slides.length*100)+'%';
     count.textContent=pad(n+1)+' / '+pad(slides.length);
-    var s2=document.getElementById('s2');s2.classList.remove('tidy','settled');
-    tiles.forEach(function(x){x.classList.remove('hot')});
-    if(n===1){timer=setTimeout(function(){s2.classList.add('tidy','settled')},2600)}
-    if(n===5){hot=-1;hotTimer=setInterval(function(){tiles.forEach(function(x){x.classList.remove('hot')});hot=(hot+1)%tiles.length;tiles[hot].classList.add('hot')},1800)}
+    runCounters(slides[n]);
     try{history.replaceState(null,'','#'+(n+1))}catch(e){}
   }
   function go(d){show(cur+d)}
