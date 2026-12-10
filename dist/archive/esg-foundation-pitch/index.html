@@ -302,23 +302,57 @@ h2{font-size:84px}
 <!-- 8 QUESTIONS -->
 <section class="slide paper" id="s8" data-theme="light">
 <style>
-#s8 h2{margin-bottom:56px}
+#s8{padding-top:96px}
+#s8 h2{font-size:76px;margin-bottom:12px}
+#s8 .hint{font:600 22px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:34px}
 #s8 .qs{display:flex;flex-direction:column}
-#s8 .q{display:grid;grid-template-columns:120px 1fr;align-items:center;padding:30px 0;border-top:2px solid var(--line);position:relative}
+#s8 .q{border-top:2px solid var(--line);position:relative}
 #s8 .q:last-child{border-bottom:2px solid var(--line)}
 #s8 .q::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:100%;background:var(--brass);transform:scaleX(0);transform-origin:left}
 #s8.active .q::before{animation:grow 1s cubic-bezier(.6,0,.2,1) forwards;animation-delay:calc(var(--d) * 1s + .1s)}
-#s8 .q span{font:800 44px/1 var(--serif);color:var(--brass)}
-#s8 .q p{font:700 48px/1.15 var(--serif);color:var(--text)}
+#s8 .qh{all:unset;box-sizing:border-box;display:grid;grid-template-columns:110px 1fr 60px;align-items:center;width:100%;padding:22px 0;cursor:pointer}
+#s8 .qh:focus-visible{outline:4px solid var(--brass);outline-offset:2px}
+#s8 .num{font:800 42px/1 var(--serif);color:var(--brass)}
+#s8 .qt{font:700 42px/1.15 var(--serif);color:var(--text)}
+#s8 .pl{position:relative;width:34px;height:34px;justify-self:end}
+#s8 .pl::before,#s8 .pl::after{content:"";position:absolute;background:var(--steel);transition:transform .35s ease}
+#s8 .pl::before{left:0;right:0;top:15px;height:4px}
+#s8 .pl::after{top:0;bottom:0;left:15px;width:4px}
+#s8 .q.open .pl::after{transform:scaleY(0)}
+#s8 .pn{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.6,0,.2,1)}
+#s8 .q.open .pn{grid-template-rows:1fr}
+#s8 .pi{overflow:hidden;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:0 60px 0 110px}
+#s8 .q.open .pi{padding-bottom:26px}
+#s8 .pi h5{font:600 20px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--steel);margin-bottom:10px}
+#s8 .pi p{font:400 27px/1.38 var(--serif);color:var(--text)}
+#s8 .pi div:last-child{background:#DADFE5;padding:18px 24px 20px}
+#s8 .pi div:last-child h5{color:var(--brass)}
+#s8 .pi div:last-child p{font:400 24px/1.38 var(--sans);color:var(--mute)}
 </style>
 <p class="eyebrow r" style="--d:.1">Before AI acts for you</p>
 <h2 class="r" style="--d:.25">Five questions for every leader.</h2>
+<p class="hint r" style="--d:.4">Click a question for a sample answer and a prompt</p>
 <div class="qs">
-  <div class="q r" style="--d:.5"><span>1</span><p>What decision is it making, or helping to make?</p></div>
-  <div class="q r" style="--d:.75"><span>2</span><p>What data does it read, and who has verified it?</p></div>
-  <div class="q r" style="--d:1"><span>3</span><p>Which named person is accountable for the result?</p></div>
-  <div class="q r" style="--d:1.25"><span>4</span><p>What happens when it is wrong, and who finds out first?</p></div>
-  <div class="q r" style="--d:1.5"><span>5</span><p>What is the stop rule: when do we pause it?</p></div>
+  <div class="q r" style="--d:0.50" data-q>
+    <button class="qh" type="button" aria-expanded="false" aria-controls="pn0"><span class="num">1</span><span class="qt">What decision is it making, or helping to make?</span><span class="pl" aria-hidden="true"></span></button>
+    <div class="pn" id="pn0"><div class="pi"><div><h5>Sample answer</h5><p>It prepares draft emissions figures. It does not decide what we publish, and it does not change any source record.</p></div><div><h5>Ask your AI or your team</h5><p>&ldquo;List every decision [system] makes or influences in [process]. For each, say whether it decides, recommends or only prepares information, and who acts on the output.&rdquo;</p></div></div></div>
+  </div>
+  <div class="q r" style="--d:0.70" data-q>
+    <button class="qh" type="button" aria-expanded="false" aria-controls="pn1"><span class="num">2</span><span class="qt">What data does it read, and who has verified it?</span><span class="pl" aria-hidden="true"></span></button>
+    <div class="pn" id="pn1"><div class="pi"><div><h5>Sample answer</h5><p>Supplier invoices and energy bills from our finance and operations systems. Each source has an owner, and a sample is checked against site records before the figures are used.</p></div><div><h5>Ask your AI or your team</h5><p>&ldquo;List every data source [agent] reads. For each: who owns it, when it was last checked against reality, and what happens if it is wrong or out of date.&rdquo;</p></div></div></div>
+  </div>
+  <div class="q r" style="--d:0.90" data-q>
+    <button class="qh" type="button" aria-expanded="false" aria-controls="pn2"><span class="num">3</span><span class="qt">Which named person is accountable for the result?</span><span class="pl" aria-hidden="true"></span></button>
+    <div class="pn" id="pn2"><div class="pi"><div><h5>Sample answer</h5><p>The Head of Sustainability signs off each figure before it reaches the board. Their approval is recorded with their name and the date.</p></div><div><h5>Ask your AI or your team</h5><p>&ldquo;For [workflow], name one accountable person for each output that leaves the building. State what they review, what they can reject, and how approval is recorded.&rdquo;</p></div></div></div>
+  </div>
+  <div class="q r" style="--d:1.10" data-q>
+    <button class="qh" type="button" aria-expanded="false" aria-controls="pn3"><span class="num">4</span><span class="qt">What happens when it is wrong, and who finds out first?</span><span class="pl" aria-hidden="true"></span></button>
+    <div class="pn" id="pn3"><div class="pi"><div><h5>Sample answer</h5><p>A figure that moves more than expected is flagged to the reviewer before it reaches the report. Errors are logged, corrected and fixed at the source.</p></div><div><h5>Ask your AI or your team</h5><p>&ldquo;Describe the three most likely ways [agent] could be wrong in [process]. For each: how we would detect it, who is told first, and how fast we can reverse the effect.&rdquo;</p></div></div></div>
+  </div>
+  <div class="q r" style="--d:1.30" data-q>
+    <button class="qh" type="button" aria-expanded="false" aria-controls="pn4"><span class="num">5</span><span class="qt">What is the stop rule: when do we pause it?</span><span class="pl" aria-hidden="true"></span></button>
+    <div class="pn" id="pn4"><div class="pi"><div><h5>Sample answer</h5><p>We pause it if reviewers keep rejecting its drafts or if a data source changes. The Head of Sustainability can stop it without asking anyone, and it restarts only after the cause is fixed.</p></div><div><h5>Ask your AI or your team</h5><p>&ldquo;Propose stop rules for [agent] in [process]: the measurable triggers that pause it, who can pause it, and what must be true before it restarts.&rdquo;</p></div></div></div>
+  </div>
 </div>
 </section>
 
@@ -349,7 +383,7 @@ h2{font-size:84px}
 #prog{position:absolute;left:0;top:0;height:6px;background:var(--brass);width:0;transition:width .7s cubic-bezier(.6,0,.2,1)}
 #count{position:absolute;right:64px;bottom:44px;font:800 24px/1 var(--sans);letter-spacing:.14em;color:var(--c);transition:color .4s}
 #brand{position:absolute;left:128px;bottom:44px;font:600 20px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--c);opacity:.8;transition:color .4s}
-.nav{position:absolute;top:0;bottom:0;width:18%;pointer-events:auto;cursor:pointer;background:none;border:0}
+.nav{position:absolute;top:0;bottom:0;width:120px;pointer-events:auto;cursor:pointer;background:none;border:0}
 .nav.p{left:0}.nav.n{right:0}
 .nav:focus-visible{outline:4px solid var(--brass);outline-offset:-8px}
 </style>
@@ -393,9 +427,14 @@ h2{font-size:84px}
     ui.setAttribute('data-theme',slides[n].getAttribute('data-theme'));
     prog.style.width=((n+1)/slides.length*100)+'%';
     count.textContent=pad(n+1)+' / '+pad(slides.length);
+    closeAll();
     runCounters(slides[n]);
     try{history.replaceState(null,'','#'+(n+1))}catch(e){}
   }
+  var qs=[].slice.call(document.querySelectorAll('#s8 .q'));
+  function closeAll(except){qs.forEach(function(q){if(q!==except){q.classList.remove('open');q.querySelector('.qh').setAttribute('aria-expanded','false')}})}
+  qs.forEach(function(q){q.querySelector('.qh').addEventListener('click',function(){
+    var o=!q.classList.contains('open');closeAll(q);q.classList.toggle('open',o);this.setAttribute('aria-expanded',o?'true':'false')})});
   function go(d){show(cur+d)}
   document.getElementById('next').addEventListener('click',function(){go(1)});
   document.getElementById('prev').addEventListener('click',function(){go(-1)});
@@ -403,6 +442,7 @@ h2{font-size:84px}
     var k=e.key;
     if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();go(1)}
     else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();go(-1)}
+    else if(cur===8&&k>='1'&&k<='5'){qs[+k-1].querySelector('.qh').click()}
     else if(k==='Home')show(0);else if(k==='End')show(slides.length-1);
     else if(k==='f'||k==='F'){try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(function(){})}catch(x){}}
   });
