@@ -89,7 +89,7 @@ h2{font-size:84px}
   <div>
     <p class="eyebrow r" style="--d:.1">Who this is for</p>
     <h2 class="r" style="--d:.25">Leaders who answer for what AI does.</h2>
-    <p class="lede r" style="--d:.55">AI is moving into supply chains, security and reporting faster than governance is. The question for leadership is not whether to use it. It is who steers it.</p>
+    <p class="lede r" style="--d:.55">AI is moving into supply chains, security and sustainability reporting faster than governance is. The question for leadership is not whether to use it. It is who steers it.</p>
   </div>
   <div class="pts">
     <div class="pt r" style="--d:.7"><span>01</span><p>You own the outcome<small>Whatever the system does, it does in your name.</small></p></div>
@@ -156,8 +156,8 @@ h2{font-size:84px}
 </style>
 <div class="cols">
   <div>
-    <p class="eyebrow r" style="--d:.1">Case 1 · Supply chain</p>
-    <h2 class="r" style="--d:.25">Five systems, no single version of the truth.</h2>
+    <p class="eyebrow r" style="--d:.1">Case 1 · Supply chain data</p>
+    <h2 class="r" style="--d:.25">Reporting is only as good as the data beneath it.</h2>
     <div class="blk r" style="--d:.55"><h4>The situation</h4><p>A family-owned regional group ran its supply chain across five systems that did not agree with one another.</p></div>
     <div class="blk r" style="--d:.8"><h4>How it was steered</h4><p>We audited the data first and checked reported numbers against the ground, then built a live agent for warehouse capacity planning.</p></div>
     <div class="blk r" style="--d:1.05"><h4>The leadership decision</h4><p>Where to point the agent first, and who signs off the numbers it uses.</p></div>
@@ -197,8 +197,8 @@ h2{font-size:84px}
 </style>
 <div class="cols">
   <div>
-    <p class="eyebrow r" style="--d:.1">Case 2 · Cyber security</p>
-    <h2 class="r" style="--d:.25">An independent look at a national platform.</h2>
+    <p class="eyebrow r" style="--d:.1">Case 2 · Digital trust</p>
+    <h2 class="r" style="--d:.25">Governance includes the systems the public relies on.</h2>
     <div class="blk r" style="--d:.55"><h4>The situation</h4><p>A government digital platform in Central Africa needed an independent view of how well it could withstand attack.</p></div>
     <div class="blk r" style="--d:.8"><h4>How it was steered</h4><p>Written authorisation and agreed rules came first. AI speeds the testing. A person verifies every finding before it is reported.</p></div>
     <div class="blk r" style="--d:1.05"><h4>The leadership decision</h4><p>Who authorises the test, and what is out of bounds.</p></div>
@@ -216,26 +216,33 @@ h2{font-size:84px}
 <!-- 6 CASE 3 -->
 <section class="slide paper case" id="s6" data-theme="light">
 <style>
-#s6 .stat{display:grid;grid-template-columns:330px 1fr;align-items:center;gap:24px;padding:34px 0;border-top:2px solid var(--line)}
-#s6 .stat:last-of-type{border-bottom:2px solid var(--line)}
-#s6 .stat .v{font:800 170px/1 var(--serif);color:var(--navy);font-variant-numeric:tabular-nums;text-align:right;padding-right:16px}
-#s6 .stat .l{font:400 30px/1.3 var(--serif);color:var(--mute)}
-#s6 .stat .l b{display:block;font:700 40px/1.15 var(--serif);letter-spacing:0;text-transform:none;color:var(--text);margin-bottom:8px}
-#s6 .note{margin-top:28px;font:600 24px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+#s6 .step{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:32px;height:132px;position:relative}
+#s6 .step .mk{width:60px;height:60px;border:3px solid var(--line);background:var(--paper);position:relative;z-index:2;transition:none}
+#s6.active .step .mk{animation:mk .5s ease forwards;animation-delay:calc(.9s + var(--i) * .75s)}
+@keyframes mk{to{background:var(--navy);border-color:var(--navy)}}
+#s6 .step p{font:700 38px/1.15 var(--serif);color:var(--mute)}
+#s6.active .step p{animation:tx .5s ease forwards;animation-delay:calc(.9s + var(--i) * .75s)}
+@keyframes tx{to{color:var(--text)}}
+#s6 .step:not(:last-of-type)::after{content:"";position:absolute;left:28px;top:96px;width:4px;height:72px;background:var(--line);z-index:1}
+#s6 .step .badge{font:600 20px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--steel);display:block;margin-top:8px}
+#s6 .step.person p{position:relative}
+
+#s6 .note{margin-top:40px;font:600 22px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
 </style>
 <div class="cols">
   <div>
-    <p class="eyebrow r" style="--d:.1">Case 3 · Retail operations</p>
-    <h2 class="r" style="--d:.25">From proof of concept to live in sixty days.</h2>
-    <div class="blk r" style="--d:.55"><h4>The situation</h4><p>A regional retail group spent its week on order fulfilment, customer communication and inventory tracking.</p></div>
-    <div class="blk r" style="--d:.8"><h4>How it was steered</h4><p>Three supervised workflows, with people able to step in at any point, and a clear measure of success from the start.</p></div>
-    <div class="blk r" style="--d:1.05"><h4>The leadership decision</h4><p>Which workflows to start with, and what counts as success.</p></div>
+    <p class="eyebrow r" style="--d:.1">Case 3 · Public disclosure</p>
+    <h2 class="r" style="--d:.25">Disclosure that anyone can read and check.</h2>
+    <div class="blk r" style="--d:.55"><h4>The situation</h4><p>Corporate sustainability disclosure is public, but scattered across company sites, newswires and feeds.</p></div>
+    <div class="blk r" style="--d:.8"><h4>How it was steered</h4><p>AI finds the material. A named person approves everything before it is published, and every item links to its source.</p></div>
+    <div class="blk r" style="--d:1.05"><h4>The leadership decision</h4><p>Which sources to trust, and who signs off.</p></div>
   </div>
   <div class="vis" style="display:flex;flex-direction:column;justify-content:center">
-    <div class="stat r" style="--d:.7"><div class="v" data-count="3">0</div><div class="l"><b>Workflows</b>Orders, customer messages, inventory</div></div>
-    <div class="stat r" style="--d:.95"><div class="v" data-count="60">0</div><div class="l"><b>Days</b>Proof of concept to go-live</div></div>
-    <div class="stat r" style="--d:1.2"><div class="v" data-count="60">0</div><div class="l"><b>Hours a week</b>Saved</div></div>
-    <p class="note r" style="--d:1.6">Return visible in the first month</p>
+    <div class="step" style="--i:0"><div class="mk"></div><p>Approved sources watched<span class="badge">Automatic</span></p></div>
+    <div class="step" style="--i:1"><div class="mk"></div><p>Every candidate reviewed<span class="badge">By a person</span></p></div>
+    <div class="step person" style="--i:2"><div class="mk"></div><p>Approved by a named reviewer<span class="badge">Accountable</span></p></div>
+    <div class="step" style="--i:3"><div class="mk"></div><p>Published with its source<span class="badge">Free to read</span></p></div>
+    <p class="note r" style="--d:1.8">ESG Foundation · esgfoundation.org · Launching at Sustainability Week</p>
   </div>
 </div>
 </section>
@@ -253,10 +260,10 @@ h2{font-size:84px}
 <p class="eyebrow r" style="--d:.1">What the three share</p>
 <h2 class="r" style="--d:.25">Different sectors, the same discipline.</h2>
 <div class="tbl">
-  <div class="h r" style="--d:.5"></div><div class="h r" style="--d:.5">Supply chain</div><div class="h r" style="--d:.5">Cyber security</div><div class="h r" style="--d:.5">Retail operations</div>
-  <div class="k r" style="--d:.7">Started narrow</div><div class="r" style="--d:.7">One planning problem, in one warehouse setting</div><div class="r" style="--d:.7">One platform, with written authorisation</div><div class="r" style="--d:.7">Three workflows, with a sixty-day clock</div>
-  <div class="k r" style="--d:1">Data checked</div><div class="r" style="--d:1">Reported numbers tested against the ground</div><div class="r" style="--d:1">Automated results re-tested by hand</div><div class="r" style="--d:1">Outcomes measured against a stated target</div>
-  <div class="k r" style="--d:1.3">A person in charge</div><div class="r" style="--d:1.3">Leadership signs off the numbers the agent uses</div><div class="r" style="--d:1.3">A person verifies every finding</div><div class="r" style="--d:1.3">People can step in at any point</div>
+  <div class="h r" style="--d:.5"></div><div class="h r" style="--d:.5">Supply chain data</div><div class="h r" style="--d:.5">Digital trust</div><div class="h r" style="--d:.5">Public disclosure</div>
+  <div class="k r" style="--d:.7">Started narrow</div><div class="r" style="--d:.7">One planning problem, in one warehouse setting</div><div class="r" style="--d:.7">One platform, with written authorisation</div><div class="r" style="--d:.7">A short list of approved sources</div>
+  <div class="k r" style="--d:1">Data checked</div><div class="r" style="--d:1">Reported numbers tested against the ground</div><div class="r" style="--d:1">Automated results re-tested by hand</div><div class="r" style="--d:1">Every item linked back to its source</div>
+  <div class="k r" style="--d:1.3">A person in charge</div><div class="r" style="--d:1.3">Leadership signs off the numbers the agent uses</div><div class="r" style="--d:1.3">A person verifies every finding</div><div class="r" style="--d:1.3">A named reviewer approves each item</div>
 </div>
 </section>
 
@@ -281,36 +288,6 @@ h2{font-size:84px}
   <div class="q r" style="--d:1.25"><span>4</span><p>What happens when it is wrong, and who finds out first?</p></div>
   <div class="q r" style="--d:1.5"><span>5</span><p>What is the stop rule: when do we pause it?</p></div>
 </div>
-</section>
-
-<!-- 9 ESG FOUNDATION -->
-<section class="slide dark" id="s9" data-theme="dark">
-<style>
-#s9 h2{max-width:1500px;margin-bottom:24px;font-size:76px}
-#s9 .lede{color:var(--onnavy2);margin-bottom:72px}
-#s9 .pipe{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:48px}
-#s9 .pipe::before{content:"";position:absolute;left:0;right:0;top:34px;height:3px;background:#2A3C57}
-#s9 .pipe::after{content:"";position:absolute;left:0;top:34px;height:3px;width:100%;background:var(--brass-l);transform-origin:left;transform:scaleX(0)}
-#s9.active .pipe::after{animation:grow 3.4s linear .8s forwards}
-#s9 .st .n{width:68px;height:68px;border:3px solid #2A3C57;background:var(--navy);font:800 30px/62px var(--serif);text-align:center;position:relative;z-index:2;color:var(--onnavy2)}
-#s9.active .st .n{animation:lit .5s ease forwards;animation-delay:calc(.8s + var(--k) * 1.1s)}
-#s9 .st h3{font-size:52px;margin:36px 0 14px}
-#s9 .st p{font:400 30px/1.38 var(--serif);color:var(--onnavy2)}
-#s9 .st .who{display:inline-block;margin-top:22px;font:600 22px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:10px 14px;border:2px solid #3A4E6B;color:var(--onnavy2)}
-#s9 .st.p .who{border-color:var(--brass-l);color:var(--brass-l)}
-#s9 .foot{margin-top:36px;font:600 28px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--onnavy2)}
-#s9 .foot b{color:var(--onnavy);font-weight:800}
-</style>
-<p class="eyebrow r" style="--d:.1">The same rule, in public</p>
-<h2 class="r" style="--d:.25">ESG Foundation: the public reading room for disclosure.</h2>
-<p class="lede r" style="--d:.45">Free for everyone to read. AI finds the material. A named person approves it.</p>
-<div class="pipe">
-  <div class="st r" style="--d:.7"><div class="n" style="--k:0">1</div><h3>Find</h3><p>Company report pages and approved news sources are watched.</p><span class="who">Automatic</span></div>
-  <div class="st p r" style="--d:.9"><div class="n" style="--k:1">2</div><h3>Review</h3><p>A person looks at every candidate.</p><span class="who">A person</span></div>
-  <div class="st p r" style="--d:1.1"><div class="n" style="--k:2">3</div><h3>Approve</h3><p>A named reviewer accepts it, with the source linked.</p><span class="who">A named person</span></div>
-  <div class="st r" style="--d:1.3"><div class="n" style="--k:3">4</div><h3>Read</h3><p>It appears in the archive, with its source and date.</p><span class="who">You</span></div>
-</div>
-<p class="foot r" style="--d:1.7"><b>esgfoundation.org</b> · Launching at Sustainability Week</p>
 </section>
 
 <!-- 10 CLOSE -->
@@ -347,7 +324,7 @@ h2{font-size:84px}
 <div id="ui" data-theme="dark">
   <div id="prog"></div>
   <div id="brand">How to steer AI</div>
-  <div id="count">01 / 10</div>
+  <div id="count">01 / 09</div>
   <button class="nav p" id="prev" aria-label="Previous slide"></button>
   <button class="nav n" id="next" aria-label="Next slide"></button>
 </div>
