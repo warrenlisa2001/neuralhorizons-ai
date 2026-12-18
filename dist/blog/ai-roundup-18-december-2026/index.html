@@ -309,14 +309,60 @@ details p{margin:10px 0 0}
 .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:end}
 .hero-portrait{align-self:end;margin-bottom:-1px;position:relative;animation:fl 7s ease-in-out infinite}
 .hero-portrait img{width:100%;height:auto;display:block;filter:drop-shadow(0 0 46px rgba(138,43,226,.45))}
-.hero{overflow:hidden;padding-bottom:0}
+.hero{overflow:hidden;padding-bottom:0;position:relative}
 .hero-content{padding-bottom:90px}.hero{padding-top:90px}
+#heroNet{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.55}
+.hero .hero-grid{position:relative;z-index:1}
 @keyframes fl{50%{transform:translateY(-6px)}}
 #rp{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#8A2BE2,#00FF88);z-index:99;transition:width .1s linear}
+
+.chart-wrap{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:26px 24px 16px;margin:32px 0}
+.chart-wrap svg{width:100%;height:auto;display:block;overflow:visible}
+.chart-wrap .cl-path{fill:none;stroke:url(#clGrad);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.chart-wrap .cl-base{stroke:rgba(255,255,255,.28);stroke-width:1.5;stroke-dasharray:5 6}
+.chart-wrap .cl-dot{fill:#0A0A0F;stroke:#00FF88;stroke-width:3;opacity:0;transition:opacity .4s ease}
+.chart-wrap.in .cl-dot{opacity:1}
+.chart-wrap .cl-val{fill:#fff;font:800 15px Arial,sans-serif;opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease}
+.chart-wrap.in .cl-val{opacity:1;transform:none}
+.chart-wrap .cl-lab{fill:#A8A8B5;font:700 11px Arial,sans-serif;letter-spacing:.3px}
+.chart-wrap .cl-base-lab{fill:#A8A8B5;font:700 11px Arial,sans-serif}
+.chart-cap{color:var(--muted);font-size:12.5px;margin:6px 0 0}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}
+.chip{background:var(--panel);border:1px solid var(--border);color:#D8D8E0;padding:11px 18px;border-radius:99px;font-size:14px;font-weight:700;cursor:pointer;transition:border-color .2s,background .2s,color .2s;font-family:Arial,Helvetica,sans-serif}
+.chip:hover{border-color:#00FF88}
+.chip:focus-visible{outline:2px solid #00FF88;outline-offset:2px}
+.chip[aria-pressed="true"]{background:linear-gradient(90deg,#8A2BE2,#00FF88);border-color:transparent;color:#0A0A0F}
+.chip-panel{background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:0 10px 10px 0;padding:22px 26px;margin:16px 0 28px;min-height:108px}
+.chip-panel h3{margin:0 0 8px;color:#fff;font-size:16px;font-family:Arial,Helvetica,sans-serif}
+.chip-panel p{margin:0;color:#C6C6D0;font-size:15.5px}
+.chip-panel{opacity:0;transition:opacity .25s ease}
+.chip-panel.ready{opacity:1}
+
+.pbar-wrap{margin:30px 0}
+.pbar-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.pbar-row b{color:#fff;font-size:15px}
+.pbar-row span{color:#00FF88;font-weight:800;font-size:15px}
+.pbar{height:10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#8A2BE2,#00FF88);transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+.pbar-wrap.in .pbar i{width:var(--w)}
+.pbar-note{color:var(--muted);font-size:13px;margin-top:8px}
+
+.also-moving li{display:flex;gap:16px;align-items:flex-start}
+.am-ico{flex:none;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,rgba(138,43,226,.35),rgba(0,255,136,.25));display:grid;place-items:center;font-size:17px}
+.am-body{flex:1;min-width:0}
 
 @media (prefers-reduced-motion:reduce){
   .rv{opacity:1;transform:none;transition:none}
   .hero-portrait{animation:none}
+  #heroNet{display:none}
+  .chart-wrap .cl-dot,.chart-wrap .cl-val{opacity:1;transform:none}
+  .pbar-wrap .pbar i{transition:none}
+}
+
+@media (max-width:760px){
+  .chip{padding:10px 15px;font-size:13.5px}
+  .chip-panel{padding:18px 20px}
 }
 
 @media (max-width: 760px) {
@@ -344,6 +390,7 @@ details p{margin:10px 0 0}
 
 <body>
 <header class="hero">
+  <canvas id="heroNet" aria-hidden="true"></canvas>
   <div class="container">
     <div class="hero-grid">
       <div class="hero-content">
@@ -402,6 +449,32 @@ details p{margin:10px 0 0}
     the China chip exports.
   </p>
 
+  <figure class="chart-wrap" id="nvChart">
+    <svg viewBox="0 0 600 220" role="img" aria-labelledby="nvChartTitle nvChartDesc">
+      <title id="nvChartTitle">Nvidia's share price, 20 November to 15 December 2026</title>
+      <desc id="nvChartDesc">A line chart showing Nvidia's stock at $125.53 on 20 November, jumping to $165.05 on 23 November, then falling to $123.62 by 15 December &mdash; below the 20 November starting point.</desc>
+      <defs>
+        <linearGradient id="clGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#8A2BE2"/>
+          <stop offset="1" stop-color="#00FF88"/>
+        </linearGradient>
+      </defs>
+      <line class="cl-base" x1="40" y1="149" x2="580" y2="149"></line>
+      <text class="cl-base-lab" x="584" y="153">$125.53 baseline</text>
+      <path class="cl-path" id="nvPath" d="M60,149 L300,46 L540,154"></path>
+      <circle class="cl-dot" cx="60" cy="149" r="6"></circle>
+      <circle class="cl-dot" cx="300" cy="46" r="6"></circle>
+      <circle class="cl-dot" cx="540" cy="154" r="6"></circle>
+      <text class="cl-val" x="60" y="130" text-anchor="middle">$125.53</text>
+      <text class="cl-val" x="300" y="27" text-anchor="middle">$165.05</text>
+      <text class="cl-val" x="540" y="190" text-anchor="middle">$123.62</text>
+      <text class="cl-lab" x="60" y="210" text-anchor="middle">20 Nov</text>
+      <text class="cl-lab" x="300" y="210" text-anchor="middle">23 Nov</text>
+      <text class="cl-lab" x="540" y="210" text-anchor="middle">15 Dec</text>
+    </svg>
+    <p class="chart-cap">Nvidia's close on each date. The 23 Nov jump is Huang's reinstatement; by 15 Dec the stock sits below where it started. Source: StockAnalysis.</p>
+  </figure>
+
   <div class="stats">
     <div class="stat">
       <strong>+31.5% / -25%</strong>
@@ -444,20 +517,19 @@ details p{margin:10px 0 0}
     The same week Nvidia's filings raised governance questions, two Gulf infrastructure stories landed that have
     nothing to do with Nvidia's troubles and everything to do with how fast this region is building regardless.
   </p>
-  <p>
-    On 6 December, Etisalat said the addressable market for its AI, cloud and related services could reach about
-    Dh375 billion by 2030. It launched a new platform, AIO, combining data centres, computing, agentic AI, drones
-    and robotics across multiple cloud providers, and plans over 200MW of new AI-ready data-centre capacity by
-    2031. Days later at GITEX GLOBAL, Huawei unveiled a "1+3+5" AI infrastructure framework aimed at moving
-    enterprises from pilots to large-scale agent deployment, built around security layered into chips, systems
-    and applications.
-  </p>
-  <p>
-    Neither announcement mentions Nvidia. But Nvidia is a named infrastructure partner in Stargate UAE, the
-    Abu Dhabi AI campus being built with OpenAI, Oracle, SoftBank and Cisco, with an initial 200MW phase targeted
-    for 2026 — so the region's own infrastructure bet is not insulated from a key partner's governance problems,
-    even while telcos and vendors keep announcing bigger numbers.
-  </p>
+  <p class="small-note" style="margin-bottom:0">Tap a story for what moved, and how it connects back to Nvidia.</p>
+  <div class="chips" id="gulfChips" role="group" aria-label="Gulf infrastructure stories this week">
+    <button type="button" class="chip" aria-pressed="true" data-panel="etisalat">Etisalat &middot; Dh375bn plan</button>
+    <button type="button" class="chip" aria-pressed="false" data-panel="huawei">Huawei &middot; GITEX framework</button>
+    <button type="button" class="chip" aria-pressed="false" data-panel="stargate">Stargate UAE &middot; Nvidia link</button>
+  </div>
+  <div class="chip-panel ready" id="gulfPanel">
+    <h3>Etisalat's Dh375bn bet</h3>
+    <p>On 6 December, Etisalat said the addressable market for its AI, cloud and related services could reach
+    about Dh375 billion by 2030. It launched a new platform, AIO, combining data centres, computing, agentic AI,
+    drones and robotics across multiple cloud providers, and plans over 200MW of new AI-ready data-centre
+    capacity by 2031.</p>
+  </div>
 
   <div class="highlight">
     <p>
@@ -495,6 +567,12 @@ details p{margin:10px 0 0}
     model provider.
   </p>
 
+  <div class="pbar-wrap" id="anthBar">
+    <div class="pbar-row"><b>Anthropic shares vs. its $83 IPO price</b><span>+40%</span></div>
+    <div class="pbar" style="--w:40%"><i></i></div>
+    <p class="pbar-note">Closed last Thursday at $116.20, with underwriter recommendations due the following Monday. Analyst-reported, not independently verified.</p>
+  </div>
+
   <div class="highlight">
     <p>
       <strong>The lesson:</strong> "AI vendor risk" is not one category. Track a chip supplier's regulatory
@@ -515,16 +593,19 @@ details p{margin:10px 0 0}
 
   <ul class="also-moving">
     <li>
-      <b>Google rolls out Gemini Agent across Workspace (9 Dec)</b>
-      <span>A phased global rollout brings agent-driven automation and "Minis" to Gmail, Docs and Sheets, with Claude and OpenAI models also available inside Workspace. <a href="https://9to5google.com/2026/12/09/gemini-agent-google-workspace/" target="_blank" rel="noopener">9to5Google &rarr;</a></span>
+      <span class="am-ico" aria-hidden="true">&#129302;</span>
+      <span class="am-body"><b>Google rolls out Gemini Agent across Workspace (9 Dec)</b>
+      <span>A phased global rollout brings agent-driven automation and "Minis" to Gmail, Docs and Sheets, with Claude and OpenAI models also available inside Workspace. <a href="https://9to5google.com/2026/12/09/gemini-agent-google-workspace/" target="_blank" rel="noopener">9to5Google &rarr;</a></span></span>
     </li>
     <li>
-      <b>UK court rules AI model weights aren't infringing copies (14 Dec)</b>
-      <span>The Court of Appeal rejected Getty Images' copyright appeal against Stability AI, narrowing one legal route copyright holders had hoped to use against AI developers in UK courts. <a href="https://petapixel.com/2026/12/14/uk-court-rejects-gettys-appeal-over-stability-ai-lawsuit/" target="_blank" rel="noopener">PetaPixel &rarr;</a></span>
+      <span class="am-ico" aria-hidden="true">&#9878;&#65039;</span>
+      <span class="am-body"><b>UK court rules AI model weights aren't infringing copies (14 Dec)</b>
+      <span>The Court of Appeal rejected Getty Images' copyright appeal against Stability AI, narrowing one legal route copyright holders had hoped to use against AI developers in UK courts. <a href="https://petapixel.com/2026/12/14/uk-court-rejects-gettys-appeal-over-stability-ai-lawsuit/" target="_blank" rel="noopener">PetaPixel &rarr;</a></span></span>
     </li>
     <li>
-      <b>Broadcom's AI chip revenue surges 245% to $22.3 billion (9 Dec)</b>
-      <span>Another earnings and revenue beat, with the AI semiconductor business doing most of the heavy lifting this quarter. <a href="https://siliconangle.com/2026/12/09/its-business-as-usual-for-broadcom-as-ai-chip-sales-surge-245-driving-another-earnings-and-revenue-beat/" target="_blank" rel="noopener">SiliconANGLE &rarr;</a></span>
+      <span class="am-ico" aria-hidden="true">&#128200;</span>
+      <span class="am-body"><b>Broadcom's AI chip revenue surges 245% to $22.3 billion (9 Dec)</b>
+      <span>Another earnings and revenue beat, with the AI semiconductor business doing most of the heavy lifting this quarter. <a href="https://siliconangle.com/2026/12/09/its-business-as-usual-for-broadcom-as-ai-chip-sales-surge-245-driving-another-earnings-and-revenue-beat/" target="_blank" rel="noopener">SiliconANGLE &rarr;</a></span></span>
     </li>
   </ul>
   <p class="small-note" style="margin-top:20px">We looked for a genuinely fresh, distinct Saudi- or Qatar-specific story this week and didn't find one beyond recirculated older items — said so rather than padding this roundup with a stale date.</p>
@@ -684,6 +765,72 @@ $$('.stat,.highlight,.meter,ol.steps li,.also-moving li').forEach(function(el,i)
   el.classList.add('rv');
   onView(el,function(){setTimeout(function(){el.classList.add('in')},(i%3)*90)},.12);
 });
+
+$$('.pbar-wrap').forEach(function(el){ onView(el,function(){el.classList.add('in')},.3); });
+
+(function(){
+  var cv=$('#heroNet');if(!cv)return;
+  if(RM){cv.remove();return}
+  var ctx=cv.getContext('2d'),w,h,pts=[],mouse={x:-999,y:-999};
+  function size(){var r=cv.parentElement.getBoundingClientRect();w=cv.width=r.width;h=cv.height=r.height}
+  function init(){
+    size();
+    var n=Math.max(16,Math.min(40,Math.floor(w*h/28000)));
+    pts=[];
+    for(var i=0;i<n;i++){pts.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35})}
+  }
+  cv.parentElement.addEventListener('mousemove',function(e){
+    var r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;
+  });
+  cv.parentElement.addEventListener('mouseleave',function(){mouse.x=-999;mouse.y=-999});
+  function step(){
+    ctx.clearRect(0,0,w,h);
+    pts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1});
+    for(var i=0;i<pts.length;i++){
+      for(var j=i+1;j<pts.length;j++){
+        var dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<120){ctx.strokeStyle='rgba(138,43,226,'+((1-d/120)*.35)+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.stroke()}
+      }
+      var dxm=pts[i].x-mouse.x,dym=pts[i].y-mouse.y,dm=Math.sqrt(dxm*dxm+dym*dym);
+      if(dm<150){ctx.strokeStyle='rgba(0,255,136,'+((1-dm/150)*.5)+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke()}
+      ctx.fillStyle='rgba(0,255,136,.8)';ctx.beginPath();ctx.arc(pts[i].x,pts[i].y,1.6,0,6.3);ctx.fill();
+    }
+    requestAnimationFrame(step);
+  }
+  init();addEventListener('resize',init,{passive:true});requestAnimationFrame(step);
+})();
+
+(function(){
+  var wrap=$('#nvChart');if(!wrap)return;
+  var path=$('#nvPath'),len=path.getTotalLength();
+  path.style.strokeDasharray=len;
+  path.style.strokeDashoffset=RM?0:len;
+  onView(wrap,function(){
+    wrap.classList.add('in');
+    if(!RM){path.style.transition='stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)';requestAnimationFrame(function(){path.style.strokeDashoffset=0})}
+  },.3);
+})();
+
+(function(){
+  var box=$('#gulfChips');if(!box)return;
+  var panel=$('#gulfPanel');
+  var data={
+    etisalat:{h:"Etisalat's Dh375bn bet",p:"On 6 December, Etisalat said the addressable market for its AI, cloud and related services could reach about Dh375 billion by 2030. It launched a new platform, AIO, combining data centres, computing, agentic AI, drones and robotics across multiple cloud providers, and plans over 200MW of new AI-ready data-centre capacity by 2031."},
+    huawei:{h:"Huawei's GITEX framework",p:"Days later at GITEX GLOBAL, Huawei unveiled a \"1+3+5\" AI infrastructure framework aimed at moving enterprises from pilots to large-scale agent deployment, built around security layered into chips, systems and applications."},
+    stargate:{h:"Stargate UAE's Nvidia link",p:"Neither announcement mentions Nvidia. But Nvidia is a named infrastructure partner in Stargate UAE, the Abu Dhabi AI campus being built with OpenAI, Oracle, SoftBank and Cisco, with an initial 200MW phase targeted for 2026 \u2014 so the region's own infrastructure bet is not insulated from a key partner's governance problems, even while telcos and vendors keep announcing bigger numbers."}
+  };
+  $$('.chip',box).forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(btn.getAttribute('aria-pressed')==='true')return;
+      $$('.chip',box).forEach(function(b){b.setAttribute('aria-pressed','false')});
+      btn.setAttribute('aria-pressed','true');
+      var d=data[btn.getAttribute('data-panel')];
+      panel.classList.remove('ready');
+      setTimeout(function(){panel.innerHTML='<h3>'+d.h+'</h3><p>'+d.p+'</p>';panel.classList.add('ready')},RM?0:150);
+    });
+  });
+})();
+
 (function(){
   var ol=$('#steps');if(!ol)return;
   var lis=$$('li',ol),bar=$('#gmb'),cnt=$('#gmc'),txt=$('#gmt');
