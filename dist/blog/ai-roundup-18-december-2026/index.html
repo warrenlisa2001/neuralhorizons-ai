@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Roundup: Nvidia's Trust Crisis, the Gulf's Infrastructure Bet and the Model Race</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GWH9XCDSF8"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GWH9XCDSF8');</script>
+
+
+<meta name="description" content="This week: Nvidia's governance crisis deepens, the Gulf keeps building anyway, OpenAI and Anthropic take different paths, and a UK court rules on AI copyright. What it means for UAE and GCC businesses.">
+<meta name="keywords" content="AI roundup, Nvidia, AI vendor risk, Stargate UAE, Etisalat, UAE AI infrastructure, GCC AI strategy, Neural Horizons AI">
+
+<meta property="og:title" content="AI Roundup: Nvidia's Trust Crisis, the Gulf's Infrastructure Bet and the Model Race">
+<meta property="og:description" content="This week: Nvidia's governance crisis deepens, the Gulf keeps building anyway, OpenAI and Anthropic take different paths, and a UK court rules on AI copyright. What it means for UAE and GCC businesses.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.neuralhorizonsai.com/blog/ai-roundup-18-december-2026/">
+<meta property="og:image" content="https://www.neuralhorizonsai.com/images/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.neuralhorizonsai.com/images/og-default.png">
+
+<link rel="canonical" href="https://www.neuralhorizonsai.com/blog/ai-roundup-18-december-2026/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AI Roundup: Nvidia's Trust Crisis, the Gulf's Infrastructure Bet and the Model Race", "datePublished": "2026-12-18T09:00:00+04:00", "dateModified": "2026-12-18T09:00:00+04:00", "author": {"@type": "Person", "name": "Lisa Warren", "jobTitle": "Founder and CEO, Neural Horizons AI", "url": "https://www.neuralhorizonsai.com/about/"}, "publisher": {"@type": "Organization", "name": "Neural Horizons AI", "url": "https://www.neuralhorizonsai.com/", "logo": {"@type": "ImageObject", "url": "https://www.neuralhorizonsai.com/images/logo-mark.png"}}, "mainEntityOfPage": "https://www.neuralhorizonsai.com/blog/ai-roundup-18-december-2026/", "image": "https://www.neuralhorizonsai.com/images/og-default.png", "description": "This week: Nvidia's governance crisis deepens, the Gulf keeps building anyway, OpenAI and Anthropic take different paths, and a UK court rules on AI copyright. What it means for UAE and GCC businesses."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happened to Nvidia's stock in December 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Nvidia closed at $123.62 on 15 December 2026, its weakest close since May 2025 and below the $125.53 close on 20 November, the last session before its board reinstated Jensen Huang as CEO. The stock had jumped 31.5% on 23 November when Huang returned, but has since given back that entire rally and more."}}, {"@type": "Question", "name": "What did Nvidia's delayed 10-Q disclose?", "acceptedAnswer": {"@type": "Answer", "text": "Filed 9 December, the 10-Q discloses investigations by the SEC, the Department of Justice, the Commerce Department and several state authorities, and says a prior report on its internal controls \"should no longer be relied upon,\" though it has not restated its results. Huang's base salary was separately cut to $1 through fiscal 2028."}}, {"@type": "Question", "name": "What is Etisalat's new AI plan?", "acceptedAnswer": {"@type": "Answer", "text": "On 6 December, Etisalat said the addressable market for its AI, cloud and related services could reach about Dh375 billion by 2030. It launched a platform called AIO and plans more than 200MW of new AI-ready data-centre capacity by 2031 across the UAE, Eastern Europe and North Africa."}}, {"@type": "Question", "name": "What did the UK Court of Appeal decide in the Getty v Stability AI case?", "acceptedAnswer": {"@type": "Answer", "text": "On 14 December, the UK Court of Appeal rejected Getty Images' appeal, ruling that an AI model's internal weights are not infringing copies of the images used to train it. The decision narrows one route copyright holders had hoped to use against AI developers in UK courts."}}, {"@type": "Question", "name": "Does any of this affect UAE AI infrastructure like Stargate UAE?", "acceptedAnswer": {"@type": "Answer", "text": "Nvidia is a named infrastructure partner in Stargate UAE, the Abu Dhabi AI campus being built with OpenAI, Oracle, SoftBank and Cisco. A governance crisis at a named partner does not halt a build already under contract, but it is a reminder that regional AI infrastructure sits on vendors whose own oversight can change fast."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.neuralhorizonsai.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.neuralhorizonsai.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "AI Roundup: Nvidia's Trust Crisis, the Gulf's Infrastructure Bet and the Model Race", "item": "https://www.neuralhorizonsai.com/blog/ai-roundup-18-december-2026/"}]}</script>
+
+
+<style>
+:root {
+  --black: #0A0A0F;
+  --green: #00FF88;
+  --purple: #8A2BE2;
+  --white: #FFFFFF;
+  --muted: #A8A8B5;
+  --panel: #14141D;
+  --border: rgba(255,255,255,0.12);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+a {
+  color: var(--green);
+  text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.hero {
+  padding: 105px 0 90px;
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(138,43,226,.20), transparent 38%),
+    radial-gradient(ellipse at 15% 90%, rgba(0,255,136,.12), transparent 40%),
+    var(--black);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-content { max-width: 850px; }
+
+.kicker,
+.section-label {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 5.4vw, 60px);
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+  margin: 0 0 24px;
+  font-weight: 800;
+}
+
+.hero h1 span,
+h2 span { color: var(--green); }
+
+.hero p {
+  color: #D1D1DA;
+  font-size: 19px;
+  max-width: 720px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.meta span:first-child { color: var(--green); }
+
+.section {
+  padding: 65px 0;
+  border-top: 1px solid var(--border);
+}
+
+h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+  margin: 0 0 24px;
+}
+
+h3 {
+  font-size: 22px;
+  line-height: 1.3;
+  margin: 0 0 14px;
+}
+
+p {
+  color: #C6C6D0;
+  margin: 0 0 20px;
+}
+
+.lead {
+  font-size: 19px;
+  color: #D8D8E0;
+  max-width: 850px;
+}
+
+.highlight {
+  border-left: 3px solid var(--green);
+  background: var(--panel);
+  padding: 24px 28px;
+  margin: 32px 0;
+  border-radius: 0 10px 10px 0;
+}
+
+.highlight p {
+  margin: 0;
+  color: var(--white);
+  font-size: 18px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 35px 0;
+}
+
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 25px 22px;
+}
+
+.stat strong {
+  display: block;
+  color: var(--green);
+  font-size: clamp(26px, 3.6vw, 36px);
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.stat span {
+  display: block;
+  color: #C6C6D0;
+  font-size: 14px;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  margin-right: 26px;
+  font-weight: 700;
+}
+
+.small-note {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+ul {
+  padding-left: 20px;
+  color: #C6C6D0;
+}
+
+li { margin-bottom: 9px; }
+
+.also-moving{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px}
+.also-moving li{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin:0}
+.also-moving b{display:block;color:#fff;font-size:16px;margin-bottom:4px}
+.also-moving span{display:block;color:#C6C6D0;font-size:14.5px}
+.also-moving a{font-weight:700}
+
+.button {
+  display: inline-block;
+  background: var(--green);
+  color: var(--black);
+  padding: 13px 22px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-top: 10px;
+}
+
+.button:hover {
+  background: var(--white);
+  text-decoration: none;
+}
+
+.button-outline {
+  display: inline-block;
+  border: 1px solid var(--green);
+  color: var(--green);
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.cta {
+  text-align: center;
+  padding: 75px 28px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(0,255,136,.12), transparent 65%),
+    #101018;
+  border-top: 1px solid var(--border);
+}
+
+.cta h2 {
+  max-width: 750px;
+  margin: 0 auto 20px;
+}
+
+.cta p {
+  max-width: 680px;
+  margin: 0 auto 25px;
+  font-size: 18px;
+}
+
+.sources {
+  padding: 35px 0 55px;
+  border-top: 1px solid var(--border);
+}
+
+.sources h3 { font-size: 17px; }
+
+.sources ul {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sources a { color: #B98AFF; }
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 25px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.meter{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin:26px 0 0}
+.meter-top{display:flex;justify-content:space-between;align-items:baseline;color:#fff;font-size:15px}
+.meter-top span{color:#00FF88;font-weight:800}
+.meter i{display:block;height:8px;border-radius:99px;background:rgba(255,255,255,.1);margin:10px 0}
+.meter i b{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#8A2BE2,#00FF88);transition:width .5s}
+.meter p{margin:0;color:#C6C6D0;font-size:14px}
+ol.steps{list-style:none;padding:0;margin:30px 0;counter-reset:s;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ol.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:22px 22px 18px 70px;position:relative;margin:0;cursor:pointer;transition:border-color .25s,background .25s,transform .25s;-webkit-tap-highlight-color:transparent}
+ol.steps li::before{content:counter(s);position:absolute;left:20px;top:18px;width:34px;height:34px;border-radius:50%;background:var(--green);color:var(--black);font-weight:800;display:grid;place-items:center}
+ol.steps li strong{display:block;color:#fff;margin-bottom:4px}
+ol.steps li span{color:#C6C6D0;font-size:15px;display:block}
+ol.steps li:hover{border-color:#00FF88;transform:translateY(-2px)}
+ol.steps li:focus-visible{outline:2px solid #00FF88;outline-offset:2px}
+ol.steps li.done{border-color:#00FF88;background:rgba(0,255,136,.07)}
+ol.steps li.done::before{content:"\2713";background:#00FF88}
+details{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;color:#fff}
+details p{margin:10px 0 0}
+.xref{font-size:15px;color:#C6C6D0;border-left:2px solid #8A2BE2;padding:2px 0 2px 14px;margin:22px 0}
+.xref a{color:#00FF88}
+.rel{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0}
+.rel-card{display:block;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px;text-decoration:none;transition:border-color .25s,transform .25s}
+.rel-card:hover{border-color:#00FF88;transform:translateY(-3px)}
+.rel-card small{display:block;color:#00FF88;font:700 12px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.rel-card b{display:block;color:#fff;font-size:16px;line-height:1.35;margin-bottom:8px}
+.rel-card span{display:block;color:#C6C6D0;font-size:14px;line-height:1.45}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:end}
+.hero-portrait{align-self:end;margin-bottom:-1px;position:relative;animation:fl 7s ease-in-out infinite}
+.hero-portrait img{width:100%;height:auto;display:block;filter:drop-shadow(0 0 46px rgba(138,43,226,.45))}
+.hero{overflow:hidden;padding-bottom:0}
+.hero-content{padding-bottom:90px}.hero{padding-top:90px}
+@keyframes fl{50%{transform:translateY(-6px)}}
+#rp{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#8A2BE2,#00FF88);z-index:99;transition:width .1s linear}
+
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .hero-portrait{animation:none}
+}
+
+@media (max-width: 760px) {
+  .container { padding: 0 20px; }
+  .hero { padding: 75px 0; }
+  .hero h1 { letter-spacing: -1px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .section { padding: 48px 0; }
+  .hero-grid{grid-template-columns:1fr}
+  .hero-portrait{max-width:380px;margin:0 auto -1px}
+  .hero-content{padding-bottom:10px}
+  ol.steps{grid-template-columns:1fr}
+  .rel{grid-template-columns:1fr 1fr}
+}
+
+@media (max-width: 420px) {
+  .stats { gap: 10px; }
+  .stat { padding: 18px 14px; }
+  .rel{grid-template-columns:1fr}
+}
+</style>
+<!-- Hotjar -->
+<script>(function(h,o,t,j,a,r){h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};h._hjSettings={hjid:5127174,hjsv:6};a=o.getElementsByTagName('head')[0];r=o.createElement('script');r.async=1;r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;a.appendChild(r);})(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');</script>
+</head>
+
+<body>
+<header class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="kicker">Neural Horizons AI | AI Roundup</div>
+        <h1>
+          One Vendor Had a Terrible Month.
+          <span>The Gulf Kept Building Anyway.</span>
+        </h1>
+        <p>
+          Nvidia's governance crisis deepened this week, with a stock round-trip and a Senate subpoena to show
+          for it. Etisalat and Huawei pressed ahead with Gulf AI infrastructure regardless. OpenAI and Anthropic
+          had very different weeks. And a UK court just narrowed one legal route against AI developers. Here is
+          what moved, and what it means if you are building on top of any of it.
+        </p>
+        <div class="meta">
+          <span>18 DECEMBER 2026</span>
+          <span>&bull;</span>
+          <span>AI ROUNDUP</span>
+          <span>&bull;</span>
+          <span>UAE | GLOBAL</span>
+        </div>
+      </div>
+      <div class="hero-portrait">
+        <img src="/images/lisa-warren-portrait.png" width="820" height="765"
+             alt="Lisa Warren, Founder and CEO of Neural Horizons AI">
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="section">
+<div class="container">
+
+  <div class="section-label">01 | Vendor governance</div>
+
+  <h2>
+    Nvidia's CEO was out, then back, then the rally vanished.
+    <span>Its own filing says why that matters.</span>
+  </h2>
+
+  <p class="lead">
+    On 20 November, Nvidia closed at $125.53 — the last session before its board reinstated Jensen Huang as CEO,
+    unanimously, after disclosures about his personal conduct and questions over AI chip exports to China had
+    pushed him out. The stock jumped 31.5% on the news, reportedly the largest one-day market-value gain for any
+    U.S. stock on record.
+  </p>
+  <p>
+    That rally is gone. Nvidia closed 15 December at $123.62 — its weakest close since May 2025, and below where
+    it traded before Huang ever came back. Underneath the stock move: a 10-Q filed 9 December, about 48 minutes
+    before an extended deadline, disclosing investigations by the SEC, the Department of Justice, the Commerce
+    Department and several state authorities, and stating that a prior report on its internal controls "should
+    no longer be relied upon." Huang's base salary was separately cut to $1 through fiscal 2028. Commerce
+    Secretary Howard Lutnick was subpoenaed to testify before the Senate Banking Committee on 17 December over
+    the China chip exports.
+  </p>
+
+  <div class="stats">
+    <div class="stat">
+      <strong>+31.5% / -25%</strong>
+      <span>Nvidia's 23 Nov reinstatement jump, and roughly what it has given back since, as of 15 Dec.</span>
+    </div>
+    <div class="stat">
+      <strong>$1</strong>
+      <span>Jensen Huang's base salary through fiscal 2028, down from $1.5 million.</span>
+    </div>
+    <div class="stat">
+      <strong>17 Dec</strong>
+      <span>Date Commerce Secretary Howard Lutnick was subpoenaed to testify before the Senate Banking Committee.</span>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <p>
+      <strong>Why it matters:</strong> this is not a trading story. It is the company whose chips sit underneath
+      most of the world's AI build-out — Stargate UAE included — telling investors, in writing, that its own
+      oversight of its own numbers cannot currently be relied on.
+    </p>
+  </div>
+  <a class="read-link" href="https://stockanalysis.com/news/nvidia-closes-below-pre-huang-return-price/" target="_blank" rel="noopener">Read the StockAnalysis report &rarr;</a>
+  <a class="read-link" href="https://thenextweb.com/news/nvidia-probes-sec-doj-commerce-10-q-taiwan-fines-grand-jury" target="_blank" rel="noopener">Read about the 10-Q disclosures &rarr;</a>
+
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+
+  <div class="section-label">02 | The Gulf's bet</div>
+
+  <h2>
+    Regional AI infrastructure isn't pausing for anyone's bad quarter.
+    <span>That's the point, and the risk.</span>
+  </h2>
+
+  <p class="lead">
+    The same week Nvidia's filings raised governance questions, two Gulf infrastructure stories landed that have
+    nothing to do with Nvidia's troubles and everything to do with how fast this region is building regardless.
+  </p>
+  <p>
+    On 6 December, Etisalat said the addressable market for its AI, cloud and related services could reach about
+    Dh375 billion by 2030. It launched a new platform, AIO, combining data centres, computing, agentic AI, drones
+    and robotics across multiple cloud providers, and plans over 200MW of new AI-ready data-centre capacity by
+    2031. Days later at GITEX GLOBAL, Huawei unveiled a "1+3+5" AI infrastructure framework aimed at moving
+    enterprises from pilots to large-scale agent deployment, built around security layered into chips, systems
+    and applications.
+  </p>
+  <p>
+    Neither announcement mentions Nvidia. But Nvidia is a named infrastructure partner in Stargate UAE, the
+    Abu Dhabi AI campus being built with OpenAI, Oracle, SoftBank and Cisco, with an initial 200MW phase targeted
+    for 2026 — so the region's own infrastructure bet is not insulated from a key partner's governance problems,
+    even while telcos and vendors keep announcing bigger numbers.
+  </p>
+
+  <div class="highlight">
+    <p>
+      <strong>For UAE and GCC leaders:</strong> big regional commitments and one vendor's bad month are not the
+      same story, but they are not unrelated either. Know which of your infrastructure bets run through which
+      supplier, and track each supplier's governance record separately from the announcements.
+    </p>
+  </div>
+  <a class="read-link" href="https://www.khaleejtimes.com/etisalat-targets-dh375-billion-ai-market-with-data-centre-and-network-expansion" target="_blank" rel="noopener">Read about Etisalat's AI plans &rarr;</a>
+  <a class="read-link" href="https://gulfbusiness.com/en/2026/tech/gitex-global-2026-huawei-unveils-new-ai-infrastructure-to-accelerate-enterprise-adoption-of-ai-agents/" target="_blank" rel="noopener">Read about Huawei's GITEX framework &rarr;</a>
+
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+
+  <div class="section-label">03 | The model race</div>
+
+  <h2>
+    Two of Nvidia's biggest customers had very different weeks.
+    <span>Judge each vendor on its own record.</span>
+  </h2>
+
+  <p class="lead">
+    OpenAI launched GPT-6.3 Astra on 11 December, with CEO Sam Altman reportedly asking users to "forgive us" for
+    the previous model and claiming, on the company's own figures, benchmark wins over rival models. Anthropic,
+    meanwhile, had a quieter commercial week: shares closed last Thursday at $116.20, about 40% above its $83 IPO
+    price, with underwriter recommendations due the following Monday.
+  </p>
+  <p>
+    Treat both sets of figures as company-reported and analyst-reported respectively, not independently verified
+    by us. The point isn't which vendor is "winning" this month — it's that commercial momentum and governance
+    exposure are separate questions, and this fortnight answered them very differently for Nvidia than for either
+    model provider.
+  </p>
+
+  <div class="highlight">
+    <p>
+      <strong>The lesson:</strong> "AI vendor risk" is not one category. Track a chip supplier's regulatory
+      exposure, a model provider's commercial momentum and a cloud partner's governance record separately — one
+      good or bad week in one does not tell you about the others.
+    </p>
+  </div>
+
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+
+  <div class="section-label">04 | Also moving</div>
+
+  <h2>Quick hits from the same week.</h2>
+
+  <ul class="also-moving">
+    <li>
+      <b>Google rolls out Gemini Agent across Workspace (9 Dec)</b>
+      <span>A phased global rollout brings agent-driven automation and "Minis" to Gmail, Docs and Sheets, with Claude and OpenAI models also available inside Workspace. <a href="https://9to5google.com/2026/12/09/gemini-agent-google-workspace/" target="_blank" rel="noopener">9to5Google &rarr;</a></span>
+    </li>
+    <li>
+      <b>UK court rules AI model weights aren't infringing copies (14 Dec)</b>
+      <span>The Court of Appeal rejected Getty Images' copyright appeal against Stability AI, narrowing one legal route copyright holders had hoped to use against AI developers in UK courts. <a href="https://petapixel.com/2026/12/14/uk-court-rejects-gettys-appeal-over-stability-ai-lawsuit/" target="_blank" rel="noopener">PetaPixel &rarr;</a></span>
+    </li>
+    <li>
+      <b>Broadcom's AI chip revenue surges 245% to $22.3 billion (9 Dec)</b>
+      <span>Another earnings and revenue beat, with the AI semiconductor business doing most of the heavy lifting this quarter. <a href="https://siliconangle.com/2026/12/09/its-business-as-usual-for-broadcom-as-ai-chip-sales-surge-245-driving-another-earnings-and-revenue-beat/" target="_blank" rel="noopener">SiliconANGLE &rarr;</a></span>
+    </li>
+  </ul>
+  <p class="small-note" style="margin-top:20px">We looked for a genuinely fresh, distinct Saudi- or Qatar-specific story this week and didn't find one beyond recirculated older items — said so rather than padding this roundup with a stale date.</p>
+
+</div>
+</section>
+
+<section class="section" id="act">
+<div class="container">
+
+  <div class="section-label">05 | What to check this week</div>
+
+  <h2>
+    Look one layer below the vendor.
+    <span>Into the chips, the cloud, and the board.</span>
+  </h2>
+
+  <p class="lead">
+    Most AI vendor reviews stop at the model and the data. Tap each question below that you can already answer
+    about the infrastructure and vendors underneath your AI stack.
+  </p>
+
+  <div class="meter" id="gm">
+    <div class="meter-top"><b>Your vendor &amp; infrastructure check</b><span id="gmc">0 of 5</span></div>
+    <i><b id="gmb"></b></i>
+    <p id="gmt">Tap each question you can answer today.</p>
+  </div>
+
+  <ol class="steps" id="steps">
+    <li><strong>Which single vendor sits beneath more than one of our critical AI systems?</strong><span>Name it. If you cannot in one sentence, that is itself the finding.</span></li>
+    <li><strong>If that vendor's stock fell 25% in three weeks, would our service degrade, or just our sentiment?</strong><span>Separate real operational exposure from headline anxiety.</span></li>
+    <li><strong>Can we move workloads to a second chip or cloud provider inside a defined window?</strong><span>Get the number of weeks in writing, not in a sales deck.</span></li>
+    <li><strong>Who tracks that vendor's governance news, not just its product news?</strong><span>A named owner, reading SEC filings and board statements, not just release notes.</span></li>
+    <li><strong>Has the board asked who owns the "our AI vendor has a governance crisis" scenario?</strong><span>If the answer is no one, that is this week's action item.</span></li>
+  </ol>
+
+  <p class="xref">Related: our <a href="/blog/monday-ai-insights-7-december-2026/">GITEX vendor-control checklist</a>
+  and <a href="/blog/autonomous-business-ecosystems/">on redesigning your business around AI without losing control</a>.</p>
+
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+
+  <div class="section-label">Keep reading</div>
+
+  <h2>More from Neural Horizons AI.</h2>
+
+  <div class="rel">
+    <a class="rel-card" href="/blog/monday-ai-insights-7-december-2026/"><small>7 Dec 2026</small><b>GITEX Is Selling AI. Who Controls It?</b><span>Six questions to ask every AI vendor before you sign.</span></a>
+    <a class="rel-card" href="/blog/autonomous-business-ecosystems/"><small>14 Dec 2026</small><b>How Do We Redesign Our Businesses Around AI, Without Losing Control?</b><span>Autonomous ecosystems, cybersecurity and real AI readiness.</span></a>
+    <a class="rel-card" href="/blog/friday-ai-roundup-4-december-2026/"><small>4 Dec 2026</small><b>The UAE Is Handing Half of Government to Agents. Attackers Already Have Theirs.</b><span>Last month's roundup.</span></a>
+  </div>
+
+  <a class="read-link" href="/blog/">All posts &rarr;</a>
+
+</div>
+</section>
+
+<section class="cta">
+<div class="container">
+
+  <div class="section-label">Find the weak link</div>
+
+  <h2>
+    Where is your business exposed?
+  </h2>
+
+  <p>
+    The Weak-Link Diagnostic shows where suppliers, access and infrastructure are weakest, so you fix the right
+    thing first — including the layer underneath your AI vendor, not just the vendor itself.
+  </p>
+
+  <a class="button"
+    href="https://neuralhorizonsai.com/services/ai-weak-link-diagnostic/?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=ai-roundup-dec26">
+    Book the Weak-Link Diagnostic
+  </a>
+
+  <br>
+
+  <a class="button-outline"
+    href="https://calendly.com/warrenlisa2001/30min">
+    Book 30 minutes
+  </a>
+
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+  <h3>Questions leaders ask</h3>
+  <details><summary>What happened to Nvidia's stock in December 2026?</summary><p>Nvidia closed at $123.62 on 15 December 2026, its weakest close since May 2025 and below the $125.53 close on 20 November, the last session before its board reinstated Jensen Huang as CEO. The stock had jumped 31.5% on 23 November when Huang returned, but has since given back that entire rally and more.</p></details>
+  <details><summary>What did Nvidia's delayed 10-Q disclose?</summary><p>Filed 9 December, the 10-Q discloses investigations by the SEC, the Department of Justice, the Commerce Department and several state authorities, and says a prior report on its internal controls "should no longer be relied upon," though it has not restated its results. Huang's base salary was separately cut to $1 through fiscal 2028.</p></details>
+  <details><summary>What is Etisalat's new AI plan?</summary><p>On 6 December, Etisalat said the addressable market for its AI, cloud and related services could reach about Dh375 billion by 2030. It launched a platform called AIO and plans more than 200MW of new AI-ready data-centre capacity by 2031 across the UAE, Eastern Europe and North Africa.</p></details>
+  <details><summary>What did the UK Court of Appeal decide in the Getty v Stability AI case?</summary><p>On 14 December, the UK Court of Appeal rejected Getty Images' appeal, ruling that an AI model's internal weights are not infringing copies of the images used to train it. The decision narrows one route copyright holders had hoped to use against AI developers in UK courts.</p></details>
+  <details><summary>Does any of this affect UAE AI infrastructure like Stargate UAE?</summary><p>Nvidia is a named infrastructure partner in Stargate UAE, the Abu Dhabi AI campus being built with OpenAI, Oracle, SoftBank and Cisco. A governance crisis at a named partner does not halt a build already under contract, but it is a reminder that regional AI infrastructure sits on vendors whose own oversight can change fast.</p></details>
+</div>
+</section>
+
+<section class="sources">
+<div class="container">
+
+  <h3>Sources and further reading</h3>
+
+  <ul>
+    <li><a href="https://stockanalysis.com/news/nvidia-closes-below-pre-huang-return-price/" target="_blank" rel="noopener">StockAnalysis &mdash; Nvidia closes below its pre-Huang-return price (15 Dec 2026)</a></li>
+    <li><a href="https://247wallst.com/investing/2026/12/13/jensen-huang-got-his-nvidia-job-back-a-dec-17-senate-grilling-could-blow-up-his-comeback/" target="_blank" rel="noopener">247wallst &mdash; Jensen Huang got his Nvidia job back. A Dec. 17 Senate grilling could blow up his comeback (13 Dec 2026)</a></li>
+    <li><a href="https://thenextweb.com/news/nvidia-probes-sec-doj-commerce-10-q-taiwan-fines-grand-jury" target="_blank" rel="noopener">TheNextWeb &mdash; Nvidia discloses SEC, DOJ and Commerce probes in its delayed 10-Q</a></li>
+    <li><a href="https://thenextweb.com/news/lutnick-nvidia-senate-banking-17-december-sworn-interview" target="_blank" rel="noopener">TheNextWeb &mdash; Lutnick will face senators under oath on Nvidia on 17 December</a></li>
+    <li><a href="https://www.khaleejtimes.com/etisalat-targets-dh375-billion-ai-market-with-data-centre-and-network-expansion" target="_blank" rel="noopener">Khaleej Times &mdash; Etisalat targets Dh375 billion AI market with data centre and network expansion (6 Dec 2026)</a></li>
+    <li><a href="https://gulfbusiness.com/en/2026/tech/gitex-global-2026-huawei-unveils-new-ai-infrastructure-to-accelerate-enterprise-adoption-of-ai-agents/" target="_blank" rel="noopener">Gulf Business &mdash; Huawei unveils new AI infrastructure at GITEX Global 2026 (10 Dec 2026)</a></li>
+    <li><a href="https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/" target="_blank" rel="noopener">Fortune &mdash; OpenAI launches GPT-6.3 Astra (11 Dec 2026)</a></li>
+    <li><a href="https://fourweekmba.com/ai-weekly-roundup-13-dec-2026-anthropic-2-17x-openai-9-of-9/" target="_blank" rel="noopener">FourWeekMBA &mdash; AI Weekly Roundup, 13 Dec 2026</a></li>
+    <li><a href="https://9to5google.com/2026/12/09/gemini-agent-google-workspace/" target="_blank" rel="noopener">9to5Google &mdash; Gemini Agent rolls out in Google Workspace (9 Dec 2026)</a></li>
+    <li><a href="https://petapixel.com/2026/12/14/uk-court-rejects-gettys-appeal-over-stability-ai-lawsuit/" target="_blank" rel="noopener">PetaPixel &mdash; UK court rejects Getty's appeal over Stability AI lawsuit (14 Dec 2026)</a></li>
+    <li><a href="https://siliconangle.com/2026/12/09/its-business-as-usual-for-broadcom-as-ai-chip-sales-surge-245-driving-another-earnings-and-revenue-beat/" target="_blank" rel="noopener">SiliconANGLE &mdash; Broadcom's AI chip sales surge 245% (9 Dec 2026)</a></li>
+  </ul>
+
+  <p>
+    Our views are Neural Horizons AI's own judgement. Figures are quoted from the sources above and are
+    company-reported or analyst-reported where noted; we have not independently re-verified Nvidia, OpenAI or
+    Anthropic's own figures beyond the cited reporting.
+  </p>
+
+</div>
+</section>
+
+</main>
+
+
+<footer class="footer">
+  <div class="container">
+    &copy; 2026 Neural Horizons AI. All rights reserved.
+    <br>
+    <a href="https://www.neuralhorizonsai.com/">www.neuralhorizonsai.com</a>
+  </div>
+</footer>
+
+<div id="rp" aria-hidden="true"></div>
+
+<script>
+(function(){
+'use strict';
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var rp=$('#rp');
+function prog(){var d=document.documentElement,m=d.scrollHeight-innerHeight;rp.style.width=(m>0?Math.min(100,scrollY/m*100):0)+'%'}
+addEventListener('scroll',prog,{passive:true});prog();
+function onView(el,fn,t){
+  if(!('IntersectionObserver' in window)){fn();return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();fn()}})},{threshold:t||.35});
+  io.observe(el);
+}
+$$('.stat,.highlight,.meter,ol.steps li,.also-moving li').forEach(function(el,i){
+  el.classList.add('rv');
+  onView(el,function(){setTimeout(function(){el.classList.add('in')},(i%3)*90)},.12);
+});
+(function(){
+  var ol=$('#steps');if(!ol)return;
+  var lis=$$('li',ol),bar=$('#gmb'),cnt=$('#gmc'),txt=$('#gmt');
+  var msg=['Tap each question you can answer today.','A start. The rest is this week\'s action item.','Halfway. Keep going before your next vendor renewal.','Halfway. Keep going before your next vendor renewal.','One question from a clear answer.','You know your exposure. Now put it in writing.'];
+  function upd(){
+    var n=lis.filter(function(l){return l.classList.contains('done')}).length;
+    bar.style.width=(n/lis.length*100)+'%';cnt.textContent=n+' of '+lis.length;txt.textContent=msg[n];
+  }
+  lis.forEach(function(l){
+    l.setAttribute('tabindex','0');l.setAttribute('role','checkbox');l.setAttribute('aria-checked','false');
+    function t(){var d=l.classList.toggle('done');l.setAttribute('aria-checked',d);upd()}
+    l.addEventListener('click',t);
+    l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});
+  });
+  upd();
+})();
+})();
+</script>
+</body>
+</html>
