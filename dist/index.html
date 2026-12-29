@@ -145,16 +145,25 @@ footer{font-size:14px;color:#BCBFCC;padding-top:56px;padding-bottom:110px}footer
 .alltext{margin-top:18px;color:#BCBFCC;font-size:15px}.alltext summary{cursor:pointer}.alltext h3{font-size:16px;color:#fff;margin:16px 0 4px}
 @media(max-width:900px){.map{grid-template-columns:1fr;padding:14px}.console{min-height:0;padding:20px}.node{font-size:11px;width:24%}}
 </style>
+<style>.hero{min-height:0;background:radial-gradient(ellipse 60% 70% at 76% 55%,rgba(0,102,255,.28),transparent 70%),radial-gradient(ellipse 35% 45% at 92% 20%,rgba(138,43,226,.30),transparent 70%),radial-gradient(ellipse 35% 40% at 60% 95%,rgba(0,255,136,.14),transparent 70%),#0A0A0F}
+.stage{position:relative;width:100%;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:10px;padding-top:30px;padding-bottom:60px;max-width:1320px}
+.lead{padding:30px 0;margin:0;position:relative;z-index:1}.lead h1{font-size:clamp(38px,4.6vw,66px);font-weight:800;letter-spacing:-.02em}.lead p{font-size:18px}
+.lead h1 .grad{display:block;padding-bottom:.08em}
+.viz{position:relative;height:660px;margin-right:-20px}.viz canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.flag{position:absolute;left:50%;top:0;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:700;padding:9px 18px;border-radius:99px;border:1px solid #40424D;background:rgba(20,20,28,.85);color:#BCBFCC;transition:.4s}
+.flag.on{color:#0A0A0F;background:#00FF88;border-color:#00FF88}
+@media(max-width:900px){.stage{grid-template-columns:1fr;padding-bottom:30px}.viz{height:420px;margin:0 -16px}.lead{padding:30px 0 0}}
+</style>
 </head>
 <body>
 <main>
-<section class="hero" id="hero"><img src="/images/home/departments.webp" alt="Sales, Marketing, Finance, HR and Operations shown as separate blocks"><div class="shade"></div>
-<header class="wrap top"><a href="/"><img src="/images/logo-lockup-white.svg" alt="Neural Horizons AI" style="height:56px;display:block"></a>
+<section class="hero" id="hero"><header class="wrap top"><a href="/"><img src="/images/logo-lockup-white.svg" alt="Neural Horizons AI" style="height:56px;display:block"></a>
 <nav aria-label="Main"><a href="/services">Services</a><a href="/case-studies">Case studies</a><a href="#start">Pricing</a><a href="/about">About</a><a href="/blog">Blog</a><a href="#contact">Contact</a><a class="cta" href="https://calendly.com/warrenlisa2001/30min" target="_blank" rel="noopener">Book a call</a></nav></header>
-<div class="wrap lead"><div class="kick">AI consulting in Dubai, UAE &amp; GCC</div>
-<h1>Your departments work in silos. We connect them with agentic AI.</h1>
+<div class="wrap stage"><div class="lead"><div class="kick">AI consulting in Dubai, UAE &amp; GCC</div>
+<h1>Your departments work in silos. <span class="grad">We connect them with agentic AI.</span></h1>
 <p>Neural Horizons AI is an agentic AI consultancy for mid-sized companies and family-owned groups in the UAE and GCC. We design AI agents that carry work from one team to the next, built around your business.</p>
-<div class="btns"><a class="btn" href="https://calendly.com/warrenlisa2001/30min" target="_blank" rel="noopener">Book a 30-minute call</a><a class="btn line" href="#clients">See client proof</a></div></div></section>
+<div class="btns"><a class="btn" href="https://calendly.com/warrenlisa2001/30min" target="_blank" rel="noopener">Book a 30-minute call</a><a class="btn line" href="#clients">See client proof</a></div></div><div class="viz"><canvas id="core" role="img" aria-label="Separate departments connecting into one AI core"></canvas><div class="flag" id="flag">Departments in silos</div></div></div>
+</section>
 <section class="wrap client" id="clients"><div class="ccard">
 <div class="logo"><img src="/images/clients/masafi-logo.png" alt="Masafi logo" width="268" height="95"></div>
 <div><h2>Client story: Masafi</h2>
@@ -345,6 +354,53 @@ $('mconnect').addEventListener('click',run);
 $('mok').addEventListener('click',function(){$('mapprove').hidden=true;$('mdone').hidden=false;$('mdonetext').textContent='Approved. '+D[cur].done;$('mstate').textContent='Silo broken'});
 $('mnext').addEventListener('click',function(){reset((cur+1)%D.length)});
 })();
+</script>
+<script>
+(function(){
+var c=document.getElementById('core');if(!c)return;var x=c.getContext('2d'),flag=document.getElementById('flag');
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches,W=0,H=0,mx=0,my=0,seen=true,t0=null;
+var mark=new Image();mark.src="/images/logo-mark.svg";var names=['Sales','Marketing','Operations','Finance','HR','Service','IT'],TAU=Math.PI*2;
+var cols=[[0,255,136],[0,200,200],[0,102,255],[80,80,240],[138,43,226]];
+function col(t,a){t=Math.max(0,Math.min(.999,t))*(cols.length-1);var i=t|0,f=t-i,p=cols[i],q=cols[i+1];
+return 'rgba('+(p[0]+(q[0]-p[0])*f|0)+','+(p[1]+(q[1]-p[1])*f|0)+','+(p[2]+(q[2]-p[2])*f|0)+','+a+')'}
+function sphere(n){var o=[];for(var i=0;i<n;i++){var y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),a=i*2.39996;o.push([Math.cos(a)*r,y,Math.sin(a)*r])}return o}
+var big=sphere(1100),small=sphere(130);
+function size(){var d=Math.min(window.devicePixelRatio||1,2),r=c.getBoundingClientRect();W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+function ball(pts,cx,cy,R,rot,tilt,tone,alpha,dot,wave,t){var cr=Math.cos(rot),sr=Math.sin(rot),ct=Math.cos(tilt),st=Math.sin(tilt);
+for(var i=0;i<pts.length;i++){var p=pts[i],X=p[0]*cr-p[2]*sr,Z=p[0]*sr+p[2]*cr,Y=p[1]*ct-Z*st;Z=p[1]*st+Z*ct;
+var w=1+wave*Math.sin(p[1]*7+t*2.2)*Math.sin(p[0]*5+t*1.4),k=(Z+2.4)/3.4;
+x.fillStyle=tone===null?'rgba(150,155,175,'+(alpha*k*.8)+')':col(tone<0?(X+Y+2)/4:tone,alpha*k);
+var s=dot*(.45+k);x.fillRect(cx+X*R*w-s/2,cy+Y*R*w-s/2,s,s)}}
+function glow(cx,cy,r,color){var g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,color);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(cx-r,cy-r,r*2,r*2)}
+function pill(txt,cx,cy,on,tone){x.font='700 '+(W<500?11:13)+'px Manrope,sans-serif';var w=x.measureText(txt).width+22,h=W<500?22:28;cx=Math.max(w/2+2,Math.min(W-w/2-2,cx));
+x.beginPath();if(x.roundRect)x.roundRect(cx-w/2,cy-h/2,w,h,h/2);else x.rect(cx-w/2,cy-h/2,w,h);
+x.fillStyle='rgba(16,16,24,.88)';x.fill();x.lineWidth=1.2;x.strokeStyle=on?col(tone,1):'#40424D';x.stroke();x.fillStyle=on?'#fff':'#9DA2B3';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,cx,cy+1)}
+function draw(ms){if(t0===null)t0=ms;var t=still?7:(ms-t0)/1000,cyc=t%11,live=Math.max(0,Math.min(1,(cyc-2)/2.6))*(cyc>10?11-cyc:1);
+x.clearRect(0,0,W,H);var cx=W/2+mx*14,cy=H/2-10+my*10,m=Math.min(W,H),R=m*(.215+.03*live),ox=Math.min(W*.39,m*.62),oy=H*.35,sats=[];
+for(var i=0;i<7;i++){var a=i*TAU/7+t*.09-1.2,d=1+.18*(1-live),z=Math.sin(a);
+sats.push({i:i,x:cx+Math.cos(a)*ox*d+mx*z*26,y:cy+Math.sin(a)*oy*d+my*z*18,z:z,on:Math.max(0,Math.min(1,live*7-i*.8))})}
+x.globalCompositeOperation='lighter';
+glow(cx,cy,R*2.6,'rgba(0,102,255,'+(.10+.28*live)+')');glow(cx,cy,R*1.2,'rgba(0,255,136,'+(.22*live)+')');
+sats.forEach(function(s){if(s.on<=0)return;var tone=s.i/6,qx=(cx+s.x)/2+(s.y-cy)*.28,qy=(cy+s.y)/2-(s.x-cx)*.28,ex=cx+(s.x-cx)*s.on,ey=cy+(s.y-cy)*s.on;
+[[9,.10],[3.5,.28],[1.2,.9]].forEach(function(l){x.beginPath();x.moveTo(cx,cy);x.quadraticCurveTo(cx+(qx-cx)*s.on,cy+(qy-cy)*s.on,ex,ey);x.lineWidth=l[0];x.strokeStyle=col(tone,l[1]*s.on);x.stroke()});
+if(s.on>=1)for(var k=0;k<3;k++){var u=(t*.45+k/3+s.i*.13)%1;if(k===1)u=1-u;var v=1-u,px=v*v*cx+2*v*u*qx+u*u*s.x,py=v*v*cy+2*v*u*qy+u*u*s.y;glow(px,py,13,col(tone,.95));x.fillStyle='#fff';x.fillRect(px-1.5,py-1.5,3,3)}});
+ball(big,cx,cy,R,t*.22,.45,live>.05?-1:null,.4+.6*live,m<500?2:3,.09*live,t);
+ball(big.filter(function(_,i){return i%4===0}),cx,cy,R*1.32,-t*.12,-.6,live>.05?-1:null,.35*live+.08,1.3,.05,t);
+sats.forEach(function(s){var r=m*.052*(1+.18*s.z),tone=s.i/6;if(s.on>.5)glow(s.x,s.y,r*2.4,col(tone,.22));
+ball(small,s.x,s.y,r,t*.6+s.i,.4,s.on>.5?tone:null,s.on>.5?.95:.6,1.6,0,t)});
+ball(big.filter(function(_,i){return i%3===0}),cx,cy,R,t*.22,.45,live>.05?-1:null,.8*live,m<500?2.4:4,.09*live,t);
+x.globalCompositeOperation='source-over';
+var nr=R*.42*(1+.04*Math.sin(t*2.4)*live),ng=x.createLinearGradient(cx-nr,cy-nr,cx+nr,cy+nr);ng.addColorStop(0,'#00FF88');ng.addColorStop(.55,'#0066FF');ng.addColorStop(1,'#8A2BE2');
+x.save();x.shadowColor='rgba(0,200,255,'+(.9*live)+')';x.shadowBlur=45*live;x.beginPath();x.arc(cx,cy,nr,0,TAU);x.fillStyle='#0A0A0F';x.fill();x.lineWidth=3;x.strokeStyle=live>.05?ng:'#40424D';x.stroke();x.restore();
+if(mark.complete&&mark.naturalWidth){var ih=nr*1.05,iw=ih*mark.naturalWidth/mark.naturalHeight;x.globalAlpha=.3+.7*live;x.drawImage(mark,cx-iw/2,cy-ih/2,iw,ih);x.globalAlpha=1}
+sats.forEach(function(s){pill(names[s.i],s.x,s.y+m*.052*(1+.18*s.z)+18,s.on>.5,s.i/6)});
+var on=live>.6;flag.classList.toggle('on',on);flag.textContent=on?'Connected by agentic AI':'Departments in silos'}
+function loop(ms){if(seen)draw(ms);requestAnimationFrame(loop)}
+size();addEventListener('resize',function(){size();if(still)draw(0)});
+if(still){draw(0);return}
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting}).observe(c);
+c.parentNode.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();mx=(e.clientX-r.left)/r.width*2-1;my=(e.clientY-r.top)/r.height*2-1});
+requestAnimationFrame(loop)})();
 </script>
 </body>
 </html>
