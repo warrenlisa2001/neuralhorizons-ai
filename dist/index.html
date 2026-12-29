@@ -154,6 +154,10 @@ footer{font-size:14px;color:#BCBFCC;padding-top:56px;padding-bottom:110px}footer
 .flag.on{color:#0A0A0F;background:#00FF88;border-color:#00FF88}
 @media(max-width:900px){.stage{grid-template-columns:1fr;padding-bottom:30px}.viz{height:420px;margin:0 -16px}.lead{padding:30px 0 0}}
 </style>
+<style>.row .img{border:1px solid transparent;background:linear-gradient(#0D0D14,#0D0D14) padding-box,linear-gradient(135deg,rgba(0,255,136,.55),rgba(0,102,255,.25),rgba(138,43,226,.6)) border-box;box-shadow:0 30px 80px -30px rgba(0,102,255,.55)}
+.row canvas.scene{display:block;width:100%;height:440px}
+@media(max-width:900px){.row>div{flex-basis:100%!important}.row canvas.scene{height:340px}}
+</style>
 </head>
 <body>
 <main>
@@ -190,9 +194,9 @@ footer{font-size:14px;color:#BCBFCC;padding-top:56px;padding-bottom:110px}footer
 <p class="note">Achieved by our leadership in roles held before Neural Horizons AI.</p>
 <p style="margin-top:28px"><a href="/case-studies/group-wide-assessment-uae/">13 business units assessed in 60 days for a UAE consumer-goods group &rarr;</a></p></section>
 <section class="wrap" id="services" style="padding-bottom:96px"><h2>Built for your business. No two systems the same.</h2>
-<div class="row "><div class="img"><img src="/images/home/find.jpg" alt="" loading="lazy"></div><div><div class="kick">01 · Diagnose</div><h2>Find where work gets stuck</h2><p>We map how work and information move between your departments, and pick the handovers where AI will help most.</p></div></div>
-<div class="row flip"><div class="img"><img src="/images/home/build.jpg" alt="" loading="lazy"></div><div><div class="kick">02 · Build</div><h2>Agents engineered for your business</h2><p>LLMs, retrieval over your own documents, AI agents and integrations, designed around your data, teams and tools.</p></div></div>
-<div class="row "><div class="img"><img src="/images/home/protect.jpg" alt="" loading="lazy"></div><div><div class="kick">03 · Run</div><h2>Run it safely</h2><p>We keep your agents monitored and improving after go-live, with access by role, actions logged and a named person approving what matters.</p></div></div>
+<div class="row "><div class="img"><canvas class="scene" data-scene="find" role="img" aria-label="A scan across department handovers, showing where work gets stuck"></canvas></div><div><div class="kick">01 · Diagnose</div><h2>Find where work gets stuck</h2><p>We map how work and information move between your departments, and pick the handovers where AI will help most.</p></div></div>
+<div class="row flip"><div class="img"><canvas class="scene" data-scene="build" role="img" aria-label="Layers of a custom AI system: your data, retrieval, language model, agents and your tools"></canvas></div><div><div class="kick">02 · Build</div><h2>Agents engineered for your business</h2><p>LLMs, retrieval over your own documents, AI agents and integrations, designed around your data, teams and tools.</p></div></div>
+<div class="row "><div class="img"><canvas class="scene" data-scene="protect" role="img" aria-label="An AI agent action being checked, logged and approved by a person"></canvas></div><div><div class="kick">03 · Run</div><h2>Run it safely</h2><p>We keep your agents monitored and improving after go-live, with access by role, actions logged and a named person approving what matters.</p></div></div>
 </section>
 <section class="wrap" style="padding-bottom:96px"><h2>An engineering team behind every build</h2><div class="grid">
 <div class="role"><h3>AI and LLM engineering</h3><p>Design the models, retrieval and agents around your data and the way your teams work.</p></div>
@@ -401,6 +405,57 @@ if(still){draw(0);return}
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting}).observe(c);
 c.parentNode.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();mx=(e.clientX-r.left)/r.width*2-1;my=(e.clientY-r.top)/r.height*2-1});
 requestAnimationFrame(loop)})();
+</script>
+<script>
+(function(){
+var list=[].slice.call(document.querySelectorAll('canvas.scene'));if(!list.length)return;
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches,TAU=Math.PI*2,G='#00FF88',B='#0066FF',P='#8A2BE2',R='#FF5C6C';
+function box(x,cx,cy,w,h,r){x.beginPath();if(x.roundRect)x.roundRect(cx-w/2,cy-h/2,w,h,r);else x.rect(cx-w/2,cy-h/2,w,h)}
+function text(x,t,cx,cy,size,color,weight,align){x.font=(weight||700)+' '+size+'px Manrope,sans-serif';x.fillStyle=color;x.textAlign=align||'center';x.textBaseline='middle';x.fillText(t,cx,cy)}
+function glow(x,cx,cy,r,c){var g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(cx-r,cy-r,r*2,r*2)}
+function grad(x,a,b){var g=x.createLinearGradient(a,0,b,0);g.addColorStop(0,G);g.addColorStop(.55,B);g.addColorStop(1,P);return g}
+function chip(x,t,cx,cy,edge,fill,color,size){x.font='700 '+size+'px Manrope,sans-serif';var w=x.measureText(t).width+26;box(x,cx,cy,w,size+17,99);x.fillStyle=fill;x.fill();x.lineWidth=1.4;x.strokeStyle=edge;x.stroke();text(x,t,cx,cy+1,size,color)}
+function floor(x,W,H,t){var hy=H*.3;x.lineWidth=1;x.strokeStyle='rgba(0,102,255,.16)';
+for(var i=-8;i<=8;i++){x.beginPath();x.moveTo(W/2+i*W*.04,hy);x.lineTo(W/2+i*W*.22,H);x.stroke()}
+for(var j=0;j<9;j++){var u=((j+t*.35)%9)/9,y=hy+u*u*(H-hy);x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()}}
+var scenes={
+find:function(x,W,H,t){var m=W<430,f=m?11:13,names=['Sales','Operations','Finance','Service'],
+pos=[[.17,.3],[.45,.66],[.68,.3],[.84,.68]].map(function(p){return [p[0]*W,p[1]*H]});
+floor(x,W,H,t);var cyc=t%9,scan=Math.min(1,cyc/3.5)*W,found=scan>W*.56;
+for(var i=0;i<3;i++){var a=pos[i],b=pos[i+1],bad=i===1&&found;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.lineWidth=bad?3:2;x.strokeStyle=bad?R:'rgba(0,200,220,.55)';if(bad)x.setLineDash([8,7]);x.stroke();x.setLineDash([]);
+for(var k=0;k<5;k++){var u=(t*.28+k/5)%1;if(i===1)u=Math.min(u*1.5,.5-k*.055);var px=a[0]+(b[0]-a[0])*u,py=a[1]+(b[1]-a[1])*u;glow(x,px,py,11,i===1?'rgba(255,92,108,.9)':'rgba(0,255,136,.9)');x.fillStyle='#fff';x.fillRect(px-1.5,py-1.5,3,3)}}
+pos.forEach(function(p,i){glow(x,p[0],p[1],48,'rgba(0,102,255,.35)');chip(x,names[i],p[0],p[1],scan>p[0]?G:'#40424D','#15151E','#fff',f)});
+if(cyc<4){var g=x.createLinearGradient(scan-90,0,scan,0);g.addColorStop(0,'rgba(0,255,136,0)');g.addColorStop(1,'rgba(0,255,136,.28)');x.fillStyle=g;x.fillRect(scan-90,0,90,H);x.fillStyle=G;x.fillRect(scan,0,2,H)}
+if(found){var mx=(pos[1][0]+pos[2][0])/2,my=(pos[1][1]+pos[2][1])/2,r=(t*26)%34;x.beginPath();x.arc(mx,my,10+r,0,TAU);x.lineWidth=2;x.strokeStyle='rgba(255,92,108,'+(1-r/34)+')';x.stroke();chip(x,'Work stuck here',mx+(m?20:64),my+34,R,'#2A1118','#fff',f)}
+text(x,found?'Handover found':'Scanning handovers',20,26,f,found?R:G,700,'left')},
+build:function(x,W,H,t){var m=W<430,f=m?11:14,names=['Your data','Retrieval','LLM','AI agents','Your tools'],cols=[G,'#00C8C8',B,'#5050F0',P],
+w=Math.min(W*.26,170),d=w*.46,cx=m?W*.36:W*.38,gap=(H-d*2-60)/4,y0=H-d-26,cyc=t%10;
+function plate(y,c,a){x.beginPath();x.moveTo(cx,y-d);x.lineTo(cx+w,y);x.lineTo(cx,y+d);x.lineTo(cx-w,y);x.closePath();x.globalAlpha=a*.2;x.fillStyle=c;x.fill();x.globalAlpha=a;x.lineWidth=2;x.strokeStyle=c;x.shadowColor=c;x.shadowBlur=18;x.stroke();x.shadowBlur=0;
+[[-1,1],[1,1]].forEach(function(q){x.beginPath();x.moveTo(cx+q[0]*w,y);x.lineTo(cx+q[0]*w,y+9);x.lineTo(cx,y+d+9);x.lineTo(cx,y+d);x.closePath();x.globalAlpha=a*.35;x.fillStyle=c;x.fill()});x.globalAlpha=1}
+glow(x,cx,H*.55,w*1.7,'rgba(0,102,255,.22)');
+for(var i=0;i<5;i++){var on=Math.max(0,Math.min(1,cyc*1.5-i*.8)),y=y0-gap*i-(1-on)*40+Math.sin(t*1.6+i*.7)*3;if(on<=0)continue;plate(y,cols[i],on);
+for(var k=-1;k<=1;k++){var bx=cx+k*w*.34+Math.sin(t+i+k)*5,by=y+Math.cos(k*2+i)*d*.3;x.globalAlpha=on;glow(x,bx,by,9,cols[i]);x.fillStyle='#fff';x.fillRect(bx-1.5,by-1.5,3,3);x.globalAlpha=1}
+var lx=cx+w+(m?12:34);x.globalAlpha=on;x.beginPath();x.moveTo(cx+w+4,y);x.lineTo(lx,y);x.lineWidth=1;x.strokeStyle=cols[i];x.stroke();text(x,names[i],lx+7,y,f,'#fff',700,'left');x.globalAlpha=1}
+if(cyc>4)for(var n=0;n<3;n++){var u=(t*.45+n/3)%1,px=cx+(n-1)*w*.28,py=y0-u*gap*4;glow(x,px,py,16,'rgba(0,255,136,.95)');x.fillStyle='#fff';x.fillRect(px-2,py-2,4,4)}},
+protect:function(x,W,H,t){var m=W<430,f=m?11:13,cx=m?W*.5:W*.3,cy=m?H*.3:H*.5,r=Math.min(m?H*.2:H*.27,W*.2),cyc=t%9,ok=cyc>5.4;
+glow(x,cx,cy,r*2.3,ok?'rgba(0,255,136,.28)':'rgba(0,102,255,.34)');
+for(var i=0;i<3;i++){var tilt=.28+i*.24,rot=i*1.05+t*(.18+i*.07);x.beginPath();x.ellipse(cx,cy,r*(1.25+i*.14),r*tilt,rot,0,TAU);x.lineWidth=1.2;x.strokeStyle=[G,B,P][i];x.globalAlpha=.55;x.stroke();x.globalAlpha=1;
+var a=t*(1.1+i*.3),ex=Math.cos(a)*r*(1.25+i*.14),ey=Math.sin(a)*r*tilt,px=cx+ex*Math.cos(rot)-ey*Math.sin(rot),py=cy+ex*Math.sin(rot)+ey*Math.cos(rot);glow(x,px,py,12,[G,B,P][i]);x.fillStyle='#fff';x.fillRect(px-2,py-2,4,4)}
+x.beginPath();x.moveTo(cx,cy-r*.85);x.lineTo(cx+r*.68,cy-r*.55);x.quadraticCurveTo(cx+r*.66,cy+r*.45,cx,cy+r*.85);x.quadraticCurveTo(cx-r*.66,cy+r*.45,cx-r*.68,cy-r*.55);x.closePath();
+x.fillStyle='#10101A';x.fill();x.lineWidth=3;x.strokeStyle=ok?G:grad(x,cx-r,cx+r);x.shadowColor=ok?G:B;x.shadowBlur=28;x.stroke();x.shadowBlur=0;
+x.beginPath();x.moveTo(cx-r*.28,cy+r*.02);x.lineTo(cx-r*.06,cy+r*.24);x.lineTo(cx+r*.32,cy-r*.2);x.lineWidth=5;x.lineCap='round';x.lineJoin='round';x.strokeStyle=ok?G:'#6E7180';x.stroke();
+var rows=['Access checked by role','Action written to the log','Sent to a named person',ok?'Approved':'Waiting for approval'],
+lw=m?W-36:Math.min(W*.46,300),lx=m?18:W-lw-18,step=m?36:58,ly=m?H-step*4+10:cy-step*1.5;
+rows.forEach(function(s,i){var on=Math.max(0,Math.min(1,(cyc-.5-i*1.2)*2.5));if(on<=0)return;var y=ly+i*step,c=i<3||ok?G:'#FFC24B';x.globalAlpha=on;box(x,lx+lw/2+(1-on)*30,y,lw,step-8,12);x.fillStyle='#17171F';x.fill();x.lineWidth=1;x.strokeStyle='#2C2D38';x.stroke();
+x.beginPath();x.arc(lx+20+(1-on)*30,y,5,0,TAU);x.fillStyle=c;x.fill();text(x,s,lx+36+(1-on)*30,y+1,f,'#fff',700,'left');x.globalAlpha=1})}};
+var items=list.map(function(c){return {c:c,x:c.getContext('2d'),seen:false,start:null,W:0,H:0}});
+function size(o){var d=Math.min(window.devicePixelRatio||1,2),r=o.c.getBoundingClientRect();o.W=r.width;o.H=r.height;o.c.width=r.width*d;o.c.height=r.height*d;o.x.setTransform(d,0,0,d,0,0)}
+function draw(o,t){o.x.clearRect(0,0,o.W,o.H);scenes[o.c.dataset.scene](o.x,o.W,o.H,t)}
+function all(){items.forEach(function(o){size(o);if(still)draw(o,7)})}
+all();addEventListener('resize',all);
+if(still)return;
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){items.forEach(function(o){if(o.c===e.target)o.seen=e.isIntersecting})})},{threshold:.15});list.forEach(function(c){io.observe(c)})}else items.forEach(function(o){o.seen=true});
+(function loop(ms){items.forEach(function(o){if(!o.seen||!ms)return;if(o.start===null)o.start=ms;draw(o,(ms-o.start)/1000)});requestAnimationFrame(loop)})()})();
 </script>
 </body>
 </html>
