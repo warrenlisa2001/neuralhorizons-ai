@@ -2,6 +2,14 @@
 
 > Neural Horizons AI is a specialist agentic AI consultancy in the UAE, founded by Lisa Warren. It builds Zonar OS, a verification layer that reconciles orders, invoices and deliveries and proves every mismatch with the source row, and HALU, an intelligence agent that briefs department heads from verified findings. People approve every action that matters.
 
+## Fixed prices
+- One-Question Call: AED 1,500.
+- Revenue Leak Check: AED 5,500.
+- AI Weak-Link Diagnostic: from AED 30,000.
+
+## Client work
+- [Masafi case study](https://www.neuralhorizonsai.com/case-studies/masafi-family-office/): five platforms reviewed and a live agentic AI demonstration on warehouse capacity planning.
+
 ## Products
 - [Platform overview](https://www.neuralhorizonsai.com/platform/): Zonar OS and HALU together, how they work, how they are built (deterministic engine, LLM and RAG explanation layer, human in the loop).
 - [Zonar OS](https://www.neuralhorizonsai.com/zonar-os/): verification layer and Operations Gap Check, the first live module.
