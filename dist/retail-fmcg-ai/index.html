@@ -368,5 +368,6 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 function show(i){h.forEach(function(e,j){e.classList.toggle('on',i===j);e.setAttribute('aria-pressed',i===j);l[j].classList.toggle('on',i===j);p[j].hidden=i!==j})}
 h.forEach(function(e,i){function go(){clearInterval(t);show(i)}e.addEventListener('click',go);e.addEventListener('keydown',function(k){if(k.key==='Enter'||k.key===' '){k.preventDefault();go()}})});show(0);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('.hmap .dot').forEach(function(d){d.remove()})}else{var n=0;t=setInterval(function(){n=(n+1)%h.length;show(n)},5000)}})()</script>
+<script>if(/\.pages\.dev$/.test(location.hostname)){document.head.insertAdjacentHTML('beforeend','<style>.grecaptcha-badge{visibility:hidden!important}</style>')}</script>
 </body>
 </html>
