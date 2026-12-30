@@ -458,5 +458,6 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 (function loop(ms){items.forEach(function(o){if(!o.seen||!ms)return;if(o.start===null)o.start=ms;draw(o,(ms-o.start)/1000)});requestAnimationFrame(loop)})()})();
 </script>
 <style>#chatbot-container{bottom:90px!important}.whatsapp-float{bottom:156px!important}.chatbot-window{bottom:156px!important;max-height:calc(100vh - 180px)}</style>
+<script>if(/\.pages\.dev$/.test(location.hostname)){document.head.insertAdjacentHTML('beforeend','<style>.grecaptcha-badge{visibility:hidden!important}</style>')}</script>
 </body>
 </html>
