@@ -357,5 +357,6 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 (function loop(ms){items.forEach(function(o){if(!o.seen||!ms)return;if(o.start===null)o.start=ms;draw(o,(ms-o.start)/1000)});requestAnimationFrame(loop)})()})();
 </script>
 <script>[].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.addEventListener('click',function(){[].forEach.call(document.querySelectorAll('.tabs button'),function(o){o.setAttribute('aria-pressed',o===b)});[].forEach.call(document.querySelectorAll('.case'),function(c){c.hidden=b.dataset.f!=='all'&&c.dataset.c!==b.dataset.f})})})</script>
+<style>#chatbot-container{bottom:90px!important}.whatsapp-float{bottom:156px!important}.chatbot-window{bottom:156px!important;max-height:calc(100vh - 180px)}</style>
 </body>
 </html>

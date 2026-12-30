@@ -360,5 +360,6 @@ function show(i){cur=i;timers.forEach(clearTimeout);timers=[];done.textContent='
 [].forEach.call(tabs,function(t,n){t.setAttribute('aria-selected',n===i)});[].forEach.call(li,function(l,n){l.classList.remove('on');l.lastChild.textContent=U[i][2][n];timers.push(setTimeout(function(){l.classList.add('on');if(n===3)ok.disabled=false},300+n*600))})}
 [].forEach.call(tabs,function(t,n){t.addEventListener('click',function(){if(io)io.disconnect();show(n)})});ok.addEventListener('click',function(){done.textContent=U[cur][4];ok.disabled=true});
 if('IntersectionObserver' in window){io=new IntersectionObserver(function(e){if(e[0].isIntersecting){show(0);io.disconnect()}},{threshold:.4});io.observe(document.querySelector('.flow'))}})()</script>
+<style>#chatbot-container{bottom:90px!important}.whatsapp-float{bottom:156px!important}.chatbot-window{bottom:156px!important;max-height:calc(100vh - 180px)}</style>
 </body>
 </html>
