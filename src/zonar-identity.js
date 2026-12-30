@@ -30,7 +30,7 @@ export async function handleZonarIdentity(request, env) {
 
   try {
     const rows = await env.ZONAR_DB.prepare(
-      `SELECT t.id, t.name, m.role
+      `SELECT u.id AS user_id, t.id, t.name, m.role
        FROM users u
        INNER JOIN memberships m ON m.user_id = u.id
        INNER JOIN tenants t ON t.id = m.tenant_id
@@ -45,6 +45,7 @@ export async function handleZonarIdentity(request, env) {
 
     return json({
       authenticated: true,
+      user_id: rows.results?.[0]?.user_id,
       workspaces: (rows.results || []).map(row => ({
         id: row.id,
         name: row.name,

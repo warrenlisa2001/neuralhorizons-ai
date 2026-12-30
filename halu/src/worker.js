@@ -4,6 +4,8 @@
 // Env (vars): HALU_ZONAR_BASE_URL, HALU_ZONAR_SCOPE (e.g. api://<zonar-app-id>/.default),
 //             HALU_ENTRA_TENANT_ID, HALU_CLIENT_ID, HALU_TENANTS (comma-separated ZONAR tenant ids),
 //             HALU_WEBHOOK_URL (optional)
+//             HALU_AGENT_ENABLED=true opens cases and proposes actions; HALU_AGENT_LLM=true lets a
+//             model word the drafts; HALU_ACTION_WEBHOOK_URL receives actions a person approved
 // Env (secret): HALU_CLIENT_SECRET
 // Env (binding): HALU_DB (D1)
 
@@ -13,9 +15,12 @@ import { createRunWatcher } from './run-watcher.js';
 import { handleHaluApi } from './api.js';
 import { renderPage, pageHeaders, newNonce } from './page.js';
 import { requireGateOpen, logDecision, GateClosedError, USE_CASE_RECONCILIATION_BRIEFING } from './readiness.js';
+import { ingestRun, chaseOverdue } from './agent/agent.js';
 import { createD1CursorStore, saveBriefing, markWebhookSent, webhookAlreadySent } from './d1-store.js';
 
 const TENANT_ID = /^[A-Za-z0-9_-]{1,128}$/;
+
+export const agentEnabled = env => String(env.HALU_AGENT_ENABLED || '').toLowerCase() === 'true';
 
 /** The readiness gate is opt-in: set HALU_REQUIRE_READINESS=true to enforce it (client rollouts). */
 export const gateRequired = env => String(env.HALU_REQUIRE_READINESS || '').toLowerCase() === 'true';
@@ -71,6 +76,9 @@ export async function runHaluPoll(env, { fetchImpl = fetch, log = () => {} } = {
           // Re-checked for every run: a boundary letter revoked mid-poll stops delivery at once.
           const gate = gateRequired(env) ? await requireGateOpen(env.HALU_DB, tenantId) : null;
           await saveBriefing(env.HALU_DB, payload);
+          // The agent starts work on its own; it only ever proposes.
+          if (agentEnabled(env)) await ingestRun({ db: env.HALU_DB, env, fetchImpl, tenantId, runId: payload.run_id,
+            completedAt: payload.completed_at, findings: payload.findings });
           if (gate) await logDecision(env.HALU_DB, { tenantId, useCaseKey: USE_CASE_RECONCILIATION_BRIEFING, runId: payload.run_id,
             decision: 'delivered', verdict: gate.verdict, boundaryId: gate.boundaryId });
           if (env.HALU_WEBHOOK_URL && !(await webhookAlreadySent(env.HALU_DB, payload.idempotency_key))) {
@@ -86,6 +94,7 @@ export async function runHaluPoll(env, { fetchImpl = fetch, log = () => {} } = {
       // Fail early, before any ZONAR call, if the gate is closed.
       if (gateRequired(env)) await requireGateOpen(env.HALU_DB, tenantId);
       const out = await watcher.pollOnce();
+      if (agentEnabled(env)) await chaseOverdue({ db: env.HALU_DB, env, fetchImpl, tenantId });
       results.push({ tenant_id: tenantId, ok: true, delivered: out.delivered.length, skipped: out.skipped.length });
     } catch (error) {
       if (error instanceof GateClosedError) {

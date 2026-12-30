@@ -19,6 +19,8 @@ export function createRunWatcher({ client, tenantId, store, deliver, onSkip = ()
       idempotency_key: `${tenantId}:${run.id}`,
       tenant_id: tenantId,
       run_id: run.id,
+      completed_at: runMeta.completed_at ?? run.completed_at,
+      findings,
       briefing: buildBriefing({ run: runMeta, findings }),
       finance: buildFinanceView({ run: runMeta, findings })
     });

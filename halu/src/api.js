@@ -7,10 +7,14 @@
 //   GET /api/halu/tenants/:tenant/briefings?limit=&cursor=
 //   GET /api/halu/tenants/:tenant/briefings/:run
 //   POST /api/halu/tenants/:tenant/ask   {question, run_id?}  (answers grounded in the stored briefing)
+//   GET /api/halu/tenants/:tenant/cases?status=  ·  /actions?status=  ·  /agent-summary
+//   POST /api/halu/tenants/:tenant/actions/:id   {approve: true|false}   (approvers only)
+//   POST /api/halu/tenants/:tenant/cases/:id/close                       (approvers only)
 //   GET /api/halu/config                  (public sign-in settings for the page; no secrets)
 
 import { startStagingJourney, stagingJourneyStatus, stagingToolsEnabled } from './staging-journey.js';
 import { askHalu, AskError } from './ask.js';
+import { listCases, listActions, agentSummary, decideAction, closeCase } from './agent/agent.js';
 
 const SAFE_ID = /^[A-Za-z0-9_-]{1,128}$/;
 const CURSOR = /^[0-9TZ:.\-]{0,40}\|[A-Za-z0-9_-]{1,128}$/;
@@ -46,6 +50,22 @@ function readerRoles(env) {
   return new Set(roles.length ? roles : ALL_ROLES);
 }
 
+function approverRoles(env) {
+  const configured = String(env.HALU_APPROVER_ROLES || '').split(',').map(r => r.trim()).filter(r => ALL_ROLES.includes(r));
+  return new Set(configured.length ? configured : ['tenant_owner', 'tenant_admin']);
+}
+
+/** Where approved actions go (a client's chat, ticket or email relay). HTTPS only; none means send by hand. */
+function actionSender(env, fetchImpl) {
+  const url = env.HALU_ACTION_WEBHOOK_URL;
+  if (!url || !String(url).startsWith('https://')) return null;
+  return async action => {
+    const response = await fetchImpl(url, { method: 'POST', redirect: 'manual',
+      headers: { 'Content-Type': 'application/json', 'Idempotency-Key': action.id }, body: JSON.stringify(action) });
+    if (!response.ok) throw new Error('SEND_FAILED');
+  };
+}
+
 /** Ask ZONAR who this token belongs to. Returns {ok, workspaces} or {ok:false,status,error}. */
 async function resolveWorkspaces(request, env, fetchImpl) {
   const authorization = request.headers.get('Authorization') || '';
@@ -77,7 +97,7 @@ async function resolveWorkspaces(request, env, fetchImpl) {
   const workspaces = body.workspaces
     .filter(w => w && typeof w.id === 'string' && known.has(w.id) && roles.has(w.role))
     .map(w => ({ id: w.id, name: String(w.name ?? ''), role: w.role }));
-  return { ok: true, workspaces };
+  return { ok: true, workspaces, userId: typeof body.user_id === 'string' && body.user_id ? body.user_id : null };
 }
 
 function parse(text) { try { return JSON.parse(text); } catch { return null; } }
@@ -87,7 +107,9 @@ export async function handleHaluApi(request, env, { fetchImpl = fetch } = {}) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: headers(env, corsHeaders(request, env)) });
   const askMatch = url.pathname.match(/^\/api\/halu\/tenants\/([^/]+)\/ask$/);
   const stagingMatch = url.pathname.match(/^\/api\/halu\/staging\/journey(?:\/([^/]+))?$/);
-  if (request.method !== 'GET' && !(request.method === 'POST' && (askMatch || (stagingMatch && !stagingMatch[1])))) return reply(request, env, { error: 'METHOD_NOT_ALLOWED' }, 405);
+  const agentRead = url.pathname.match(/^\/api\/halu\/tenants\/([^/]+)\/(cases|actions|agent-summary)$/);
+  const agentWrite = url.pathname.match(/^\/api\/halu\/tenants\/([^/]+)\/(?:actions\/([^/]+)|cases\/([^/]+)\/close)$/);
+  if (request.method !== 'GET' && !(request.method === 'POST' && (agentWrite || askMatch || (stagingMatch && !stagingMatch[1])))) return reply(request, env, { error: 'METHOD_NOT_ALLOWED' }, 405);
   if (url.pathname === '/api/halu/config') {
     // Public values only. The SPA client id and scopes are not secrets.
     return reply(request, env, {
@@ -102,10 +124,12 @@ export async function handleHaluApi(request, env, { fetchImpl = fetch } = {}) {
   const workspacesMatch = url.pathname === '/api/halu/workspaces';
   const listMatch = url.pathname.match(/^\/api\/halu\/tenants\/([^/]+)\/briefings$/);
   const itemMatch = url.pathname.match(/^\/api\/halu\/tenants\/([^/]+)\/briefings\/([^/]+)$/);
-  if (!workspacesMatch && !listMatch && !itemMatch && !askMatch && !stagingMatch) return reply(request, env, { error: 'NOT_FOUND' }, 404);
+  if (!workspacesMatch && !listMatch && !itemMatch && !askMatch && !stagingMatch && !agentRead && !agentWrite) return reply(request, env, { error: 'NOT_FOUND' }, 404);
 
   let tenantId = null; let runId = null;
   try {
+    if (agentRead) tenantId = decodeURIComponent(agentRead[1]);
+    if (agentWrite) { tenantId = decodeURIComponent(agentWrite[1]); runId = decodeURIComponent(agentWrite[2] || agentWrite[3]); }
     if (listMatch) tenantId = decodeURIComponent(listMatch[1]);
     if (askMatch) tenantId = decodeURIComponent(askMatch[1]);
     if (itemMatch) { tenantId = decodeURIComponent(itemMatch[1]); runId = decodeURIComponent(itemMatch[2]); }
@@ -131,6 +155,37 @@ export async function handleHaluApi(request, env, { fetchImpl = fetch } = {}) {
     return reply(request, env, r.body, r.status);
   }
   if (!who.workspaces.some(w => w.id === tenantId)) return reply(request, env, { error: 'TENANT_ACCESS_DENIED' }, 403);
+
+  if (agentRead || agentWrite) {
+    try {
+      const db = env.HALU_DB;
+      if (agentRead) {
+        if (request.method !== 'GET') return reply(request, env, { error: 'METHOD_NOT_ALLOWED' }, 405);
+        const status = url.searchParams.get('status');
+        if (status !== null && !/^[a-z_]{1,32}$/.test(status)) return reply(request, env, { error: 'INVALID_RESOURCE' }, 400);
+        if (agentRead[2] === 'cases') return reply(request, env, { cases: await listCases(db, tenantId, status) });
+        if (agentRead[2] === 'actions') return reply(request, env, { actions: await listActions(db, tenantId, status ?? undefined) });
+        return reply(request, env, await agentSummary(db, tenantId));
+      }
+      if (request.method !== 'POST') return reply(request, env, { error: 'METHOD_NOT_ALLOWED' }, 405);
+      const role = who.workspaces.find(w => w.id === tenantId).role;
+      if (!approverRoles(env).has(role)) return reply(request, env, { error: 'APPROVAL_NOT_PERMITTED' }, 403);
+      // Every decision is recorded against a named person.
+      if (!who.userId) return reply(request, env, { error: 'APPROVER_UNKNOWN' }, 503);
+      let result;
+      if (agentWrite[3]) result = await closeCase({ db, tenantId, caseId: runId, by: who.userId });
+      else {
+        const raw = await request.text();
+        const input = raw.length <= 1024 ? parse(raw) : null;
+        if (!input || typeof input.approve !== 'boolean') return reply(request, env, { error: 'INVALID_DECISION' }, 400);
+        result = await decideAction({ db, tenantId, actionId: runId, approve: input.approve, by: who.userId,
+          send: actionSender(env, fetchImpl), requireBoundary: String(env.HALU_REQUIRE_READINESS || '').toLowerCase() === 'true' });
+      }
+      return reply(request, env, result, result.ok ? 200 : result.error === 'SEND_FAILED' ? 502 : 409);
+    } catch {
+      return reply(request, env, { error: 'AGENT_UNAVAILABLE' }, 503);
+    }
+  }
 
   if (askMatch) {
     const raw = await request.text();

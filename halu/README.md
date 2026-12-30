@@ -23,6 +23,13 @@ Cross-department intelligence agent. HALU consumes ZONAR's **verified** findings
 | `src/views/finance.js` | Finance view: over/under-invoiced totals, uninvoiced orders, invoices without orders, with evidence |
 | `tests/halu.test.mjs`, `tests/watcher.test.mjs` | Unit tests (no network) |
 
+## The agent (`src/agent/`)
+Off unless `HALU_AGENT_ENABLED=true`. On each verified run it opens a case per gap, assigns a department owner (`halu_owners`), drafts one follow-up per kind of gap and waits. A person approves or rejects through the API. Overdue cases get a proposed reminder, then an escalation. A gap missing from a later run is flagged for a person to confirm closed. Every step is in `halu_case_events`.
+- Nothing is sent without approval. With no `HALU_ACTION_WEBHOOK_URL`, an approved message stays `approved` for a person to send.
+- Departments, wording and deadlines are in `src/agent/playbook.js`; this is what changes per client and sector.
+- Decisions need ZONAR's `/api/zonar/me` to return `user_id`, so deploy ZONAR first.
+- It only sees order, invoice and delivery findings. Helpdesk, CRM and other sources are not connected.
+
 ## Not built yet
 - Deployment: nothing is deployed. The Worker, config and schema exist and are tested, but no HALU database, secret or Entra app exists yet.
 - A web page for the read API (the API exists and is tested; a front end with Entra sign-in does not). Reads by people are not yet access-logged.
